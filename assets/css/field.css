@@ -1,0 +1,155 @@
+/* Field studies — each spread has its own framing and depth. */
+#primary {--pass:.5}
+#primary .me-grid {align-items:center;gap:3.5vw}
+#primary .me-grid a {border-radius:50% 50% 0 0 / 36% 36% 0 0}
+#primary .me-grid a:nth-child(2) {aspect-ratio:2/3;border-radius:50% / 33%}
+#primary .me-grid a:nth-child(2) span {justify-content:center;padding-bottom:19%}
+#primary .me-grid a:first-child img {object-position:69%}
+#primary .me-grid img {scale:1.16;translate:0 calc((var(--pass) - .5)*15%)}
+#primary .me-grid a:nth-child(2) img {translate:0 calc((.5 - var(--pass))*15%)}
+#primary .garden-shelf {background:#f4e9e1;padding:4vw var(--gutter)}
+.shelf-count,.field-number,.field-quote-controls span {font:500 13px var(--sans);letter-spacing:.13em;font-variant-numeric:tabular-nums}
+.shelf-count {margin-right:auto}
+#primary .range-stage img {mix-blend-mode:normal;filter:none}
+#primary .range-stage {border-radius:4px 4px 20% 4px}
+#primary .me-story {background:#f8e2d8;color:#562d27;padding:6vw var(--gutter);align-items:center}
+.field-workshop {position:relative;width:88%;margin:0}
+.field-workshop img {width:100%;border-radius:48% 48% 0 0}
+.field-workshop img+img {position:absolute;width:45%;bottom:-6%;right:-17%;border:7px solid #f8e2d8;border-radius:50%;translate:0 calc((.5 - var(--pass))*65%)}
+#primary .me-story>div {padding-right:0}
+#primary .me-story h2 {font-style:italic}
+#primary .mx-index {background:#293626;color:ivory}
+.mx-index summary {cursor:pointer}
+#primary .mx-chapters {display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+#chapter-invite {background:linear-gradient(90deg,#101906ed,#1d160855),url(../../images/field/violets.webp) center calc(var(--pass)*100%)/cover;align-items:center}
+#chapter-invite .mx-promise {background:transparent}
+#chapter-invite .ml-invite {margin:5vw;padding:6vw 4vw;border-radius:50% 50% 0 0 / 22% 22% 0 0;background:#fff7e9f5;text-align:center}
+#chapter-invite .ml-invite .ml-button-row {justify-content:center}
+#chapter-approach {background:radial-gradient(ellipse at center,#e8d6f5,#faf5ed 70%)}
+#chapter-approach .ml-intro__grid {align-items:center;gap:2vw}
+.field-specimen,.field-minerals {position:relative;aspect-ratio:1;width:100%;margin:0}
+.field-specimen img,.field-minerals img {position:absolute;inset:5%;width:90%;height:90%;object-fit:cover;border-radius:50%;transition:opacity .4s}
+.field-specimen:before,.field-specimen:after {content:"";position:absolute;inset:8%;border:1px solid #92698066;border-radius:50%}
+.field-specimen:after {inset:1% 15%;rotate:calc(var(--pass)*120deg)}
+[data-sculpture] {width:100%;height:100%;position:absolute;inset:0;z-index:1;pointer-events:none}
+#primary .field-ready img {opacity:0}
+.field-product-index {display:grid;align-items:center;gap:5vw}
+.field-product-index figure {margin:0;overflow:hidden;border-radius:0 48% 48% 0}
+.field-product-index img {width:100%;aspect-ratio:1;object-fit:cover;scale:calc(1.22 - var(--pass)*.21)}
+#primary .field-product-index .ml-product-grid {display:block}
+#primary .ml-product-card {display:flex;flex-direction:row;align-items:center;gap:2vw;border-top:1px solid var(--line);padding:18px 0;transition:padding .3s,background .3s}
+#primary .ml-product-card:is(:hover,:focus-within) {background:var(--linen);padding-inline:1vw}
+.ml-product-card__body {display:flex;align-items:center;justify-content:space-between;flex:1;gap:1em;min-width:0;overflow-wrap:anywhere}
+#primary .ml-product-card p {font-size:12px;margin:0}
+.ml-product-card h3 a:after {position:absolute;inset:0;content:""}
+.field-sale {color:#96361b;font-size:13px}
+#chapter-spotlight .ml-spotlight__veil {background:linear-gradient(90deg,#180f16de,transparent),linear-gradient(transparent 48%,#140e17b8)}
+#chapter-spotlight .ml-spotlight__backgrounds {scale:calc(1 + var(--pass)*.22)}
+#chapter-spotlight .ml-atelier-ritual__steps {border-top:1px solid #ffffff82;justify-content:space-between}
+#chapter-spotlight .ml-atelier-ritual__steps button {padding-block:16px}
+#chapter-spotlight .ml-atelier-ritual__steps button[aria-pressed=true] {color:#ffdea0;border-width:3px}
+#chapter-spotlight .ml-spotlight__copy {min-height:5em}
+#chapter-ingredients {background:#f8f1da;padding:6vw var(--gutter);align-items:center}
+#chapter-ingredients .ml-ingredients__content {padding:4vw 0 4vw 5vw}
+#chapter-ingredients .ml-ingredients__media {border-radius:48% 48% 4px 4px;aspect-ratio:4/5;overflow:hidden}
+#chapter-ingredients img {animation:none;max-height:none;scale:1.24;translate:0 calc((.5 - var(--pass))*19%);transition:transform 1s}
+#chapter-ingredients:has(.ml-ingredient-list>div:hover) img {transform:scale(1.12)}
+#primary .ml-create-card {display:flex;flex-direction:column;align-items:flex-start;justify-content:end;min-height:clamp(490px,42vw,760px);color:white;background:linear-gradient(transparent,#110e1cbb 43%,#110e1cf5),var(--plate) center/cover;padding:2.4vw}
+.ml-create-card:nth-child(1) {--plate:url(../../images/field/bath.webp)}
+.ml-create-card:nth-child(2) {--plate:url(../../images/field/serum.webp)}
+.ml-create-card:nth-child(3) {--plate:url(../../images/field/gifts.webp)}
+.ml-create-card__index {margin-bottom:auto;font:italic 40px var(--serif);text-shadow:0 1px 8px #000}
+#primary .ml-create-card a {color:#ffe7bb}
+#primary .ml-create-card p {margin:0 0 22px}
+#primary .ml-create__categories {padding:4vw;background:#372842;color:#fff9ee}
+#primary .ml-category-row {border-color:#ffffff50}
+#chapter-pillars {background:#efe6f3}
+#chapter-pillars .ml-pillar__media {border-radius:50%;aspect-ratio:1}
+#chapter-pillars .ml-pillar--alt .ml-pillar__media {border-radius:50% 50% 0 0;aspect-ratio:4/5}
+#chapter-pillars img,#chapter-evening .ml-ritual__media,#chapter-finale img {animation:none;scale:1.18;translate:0 calc((var(--pass) - .5)*16%)}
+#chapter-evening {background:#0b1931;align-items:center}
+#chapter-evening:before {background:linear-gradient(115deg,#071121f7,#071329ad 60%,#38569051)}
+.field-minerals {background:radial-gradient(closest-side,#b9d9ff72,transparent)}
+#chapter-values {background:#dbe6d7}
+#chapter-values .ml-values__grid {counter-reset:principle}
+#chapter-values article:before {counter-increment:principle;content:counter(principle,decimal-leading-zero);font:italic 52px var(--serif);color:#62704a}
+#chapter-voices {background:linear-gradient(90deg,#291c32f5,#35203af2),url(../../images/field/herbs.webp) center/cover;text-align:center}
+#chapter-voices .ml-testimonials__grid {margin:32px auto 0;max-width:940px}
+#chapter-voices:has(.field-quote-controls:not([hidden])) .ml-testimonials__grid {display:block}
+#chapter-voices blockquote {font:italic clamp(27px,3.3vw,62px)/1.18 var(--serif)}
+.field-quote-controls:not([hidden]) {display:flex;justify-content:center;align-items:center;gap:24px;margin-top:30px}
+.field-quote-controls button {border:1px solid #fff8;border-radius:50%;width:48px;height:48px;display:grid;place-items:center}
+#chapter-finale {min-height:81svh}
+#chapter-finale .ml-finale__inner {margin:0}
+#chapter-finale img {scale:calc(1.32 - var(--pass)*.24)}
+#primary[data-field=about] .ml-page-hero {background:#f5e5ce}
+#primary[data-field=botanics] .ml-page-hero {background:#dbe6d7}
+#primary[data-field=gift-card] .ml-page-hero {background:#392743;color:#fff3dc}
+#primary[data-field=blog] .ml-page-hero {background:#ede5f2}
+#primary[data-field=login] .ml-auth-layout {background:#f5dfd4}
+#primary[data-field=login] .ml-auth-layout__media img {object-position:69%}
+#primary[data-field=gift-card] .ml-page-hero>img {aspect-ratio:1;height:auto;min-height:0;align-self:center;border-radius:50%;width:87%;margin:6% auto}
+#primary[data-field=botanics] .ml-page-hero>img {border-radius:0 50% 50% 0}
+#primary .mx-categories {background:#e4ebdd;padding:20px}
+#primary ul.products img {border-radius:48% 48% 0 0 / 25% 25% 0 0}
+#primary .mx-policy-links {padding:22px;background:#eee9df}
+body .ml-footer {background:#19291f}
+@media(min-width:901px) {
+ #chapter-approach .ml-intro__grid {grid-template-columns:1fr 36% 1fr}
+ #ml-intro-title {font-size:clamp(42px,4vw,85px)}
+ .field-specimen {grid-area:1/2}
+ .field-product-index {grid-template-columns:42% 1fr}
+ #chapter-evening {grid-template-columns:1fr 50%}
+ .field-minerals {grid-area:1/2}
+ .ml-create-card:nth-child(2) {translate:0 calc((.9 - var(--pass))*7vw)}
+ #chapter-journal .ml-journal__grid {grid-template-columns:1.3fr 1fr}
+ #chapter-journal article:first-child {grid-row:span 2}
+ #chapter-journal article:not(:first-child) .ml-journal-card__image {width:36%;float:left;margin-right:6%}
+ #primary[data-field=blog] .ml-page-hero>img {order:2}
+}
+@media(max-width:900px) {
+ #chapter-approach .ml-intro__grid,#chapter-invite,#primary .ml-create__trio {grid-template-columns:100%}
+ .field-specimen,.field-minerals,.field-product-index figure {max-width:460px;margin:auto}
+ #primary .ml-create-card {padding:32px}
+ #chapter-ingredients .ml-ingredients__content {padding:28px 0}
+ #chapter-invite .ml-invite {padding:70px 24px 40px}
+ #chapter-finale img {object-position:70%}
+ #chapter-finale:before {background:#050919a8}
+}
+@media(max-width:760px) {
+ #primary .me-grid {gap:28px}
+ #primary .me-grid a {aspect-ratio:5/6}
+ #primary .me-grid a:nth-child(2) {aspect-ratio:1}
+ #primary .me-story {padding-top:50px}
+ #primary .me-story>div {padding-left:0}
+ #primary .ml-ingredient-list>div {align-items:start;flex-direction:column;gap:4px}
+ #primary .ml-ingredient-list dd {text-align:left}
+ #chapter-spotlight .ml-atelier-ritual__steps {gap:0 12px}
+ #chapter-spotlight .ml-atelier-ritual__steps button {padding-block:9px}
+}
+@media(min-height:600px) and (prefers-reduced-motion:no-preference) {
+ #chapter-spotlight.scrub {height:218svh}
+ #chapter-spotlight.scrub .ml-spotlight__stage {position:sticky;top:0;min-height:100svh;padding-block:90px 22px}
+}
+@media(prefers-reduced-motion:reduce) {
+ #primary * {animation:none!important;transition:none!important}
+}
+
+@media (max-height:749px) {
+ #chapter-spotlight .ml-spotlight__titles {margin-top:16px;font-size:clamp(60px,9vw,98px)}
+ #chapter-spotlight .ml-atelier-ritual__steps {margin-top:24px}
+}
+@media (prefers-reduced-motion:no-preference) {
+ @supports (animation-timeline:view()) {
+    @keyframes field-pan {from {object-position:50% 32%} to {object-position:50% 74%}}
+    @keyframes field-lift {from {translate:0 36px;opacity:.55} to {translate:0;opacity:1}}
+    .ml-page-hero--image>img,.ml-story-cta>img {animation:field-pan linear both;animation-timeline:view()}
+    :is(.ml-impact-panel,.ml-story-band__grid,.ml-journal-card,.ml-editorial-columns>div,.ml-article-content>p,ul.products li.product) {
+        animation:field-lift linear both;animation-timeline:view();animation-range:entry 0% entry 35%
+    }
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ #primary .field-ready img {opacity:1}
+ [data-sculpture] {display:none}
+}

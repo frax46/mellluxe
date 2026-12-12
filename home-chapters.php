@@ -1,10 +1,10 @@
 <?php
 defined("ABSPATH") || exit;
 $ml_theme_uri = get_template_directory_uri();
-$ml_assets = $ml_theme_uri . '/images/generated/mellluxe-2026';
-$ml_journey = $ml_theme_uri . '/images/generated/journey';
+$ml_assets = $ml_theme_uri . '/images/field';
 $ml_shop_url = class_exists('WooCommerce') ? wc_get_page_permalink('shop') : home_url('/shop/');
 $ml_about_url = home_url('/about/');
+$ml_number = 0;
 $ml_featured_products = array();
 $ml_categories = array();
 
@@ -25,26 +25,10 @@ if (class_exists('WooCommerce')) {
     ));
 }
 
-/**
- * Prefer Designer journey assets when present; otherwise fall back to generated 2026 stills.
- */
-$ml_img = static function ($journey_file, $fallback_file) use ($ml_journey, $ml_assets) {
-    $journey_path = get_template_directory() . '/images/generated/journey/' . $journey_file;
-    if (is_readable($journey_path)) {
-        return $ml_journey . '/' . $journey_file . '?v=' . (string) filemtime($journey_path);
-    }
-    $fallback_path = get_template_directory() . '/images/generated/mellluxe-2026/' . $fallback_file;
-    $version = is_readable($fallback_path) ? ('?v=' . (string) filemtime($fallback_path)) : '';
-    return $ml_assets . '/' . $fallback_file . $version;
-};
 
-$ml_spotlight_backgrounds = array(
-    $ml_assets . '/mellluxe-hero-branded.webp',
-    $ml_img('ml-chapter-botanical.webp', 'mellluxe-ingredients-flatlay.webp'),
-    $ml_assets . '/mellluxe-ingredients-flatlay.webp',
-    $ml_assets . '/mellluxe-pearl-texture.webp',
-    $ml_img('ml-chapter-botanical.webp', 'mellluxe-ingredients-flatlay.webp'),
-);
+$ml_spotlight_backgrounds = array_map(static function ($file) use ($ml_assets) {
+    return $ml_assets . '/' . $file . '.webp';
+}, array('rose', 'cleanse', 'drop', 'pinkcream', 'violets'));
 
 $ml_spotlight_titles = array(
     __('Ritual', 'mellluxe'),
@@ -98,6 +82,10 @@ $ml_spotlight_titles = array(
     <!-- 02 Approach -->
     <section class="ml-chapter ml-intro ml-section" id="chapter-approach" data-ml-chapter="02" aria-labelledby="ml-intro-title">
         <div class="ml-container ml-intro__grid">
+            <figure class="field-specimen" aria-hidden="true">
+                <img loading="lazy" src="<?php echo esc_url($ml_assets . '/violets.webp'); ?>" alt="">
+                <canvas data-sculpture="bloom"></canvas>
+            </figure>
             <div>
                 <span class="ml-chapter-label" data-ml-reveal><?php echo esc_html__('Chapter 02 — Approach', 'mellluxe'); ?></span>
                 <span class="ml-kicker" data-ml-reveal><?php echo esc_html__('The Mell Luxe approach', 'mellluxe'); ?></span>
@@ -122,21 +110,17 @@ $ml_spotlight_titles = array(
                 <a class="ml-text-link ml-text-link--dark" href="<?php echo esc_url($ml_shop_url); ?>"><?php echo esc_html__('View all products', 'mellluxe'); ?> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
             </header>
 
+            <div class="field-product-index">
+            <figure><img src="<?php echo esc_url($ml_assets . '/cleanse.webp'); ?>" alt="Mell Luxe cleansing dough with fresh herbs" loading="lazy"></figure>
             <div class="ml-product-grid">
                 <?php if ($ml_featured_products) : ?>
                     <?php foreach ($ml_featured_products as $ml_product) :
                         $ml_product_id = $ml_product->get_id();
-                        $ml_product_image = wp_get_attachment_image_url($ml_product->get_image_id(), 'large') ?: mellluxe_range_fallback($ml_product);
+
                         ?>
                         <article class="ml-product-card" data-ml-reveal>
-                            <a class="ml-product-card__image" href="<?php echo esc_url($ml_product->get_permalink()); ?>">
-                                <?php if ($ml_product_image) : ?>
-                                    <img src="<?php echo esc_url($ml_product_image); ?>" alt="<?php echo esc_attr($ml_product->get_name()); ?>" loading="lazy">
-                                <?php else : ?>
-                                    <?php echo wp_kses_post(wc_placeholder_img('woocommerce_thumbnail')); ?>
-                                <?php endif; ?>
-                                <?php if ($ml_product->is_on_sale()) : ?><span class="ml-product-card__flag"><?php echo esc_html__('Sale', 'mellluxe'); ?></span><?php endif; ?>
-                            </a>
+                            <span class="field-number" aria-hidden="true"><?php echo esc_html(sprintf('%02d', ++$ml_number)); ?></span>
+                            <?php if ($ml_product->is_on_sale()) : ?><span class="field-sale"><?php echo esc_html__('Sale', 'mellluxe'); ?></span><?php endif; ?>
                             <div class="ml-product-card__body">
                                 <div>
                                     <p><?php echo esc_html(wc_get_product_category_list($ml_product_id, ', ', '', '') ? wp_strip_all_tags(wc_get_product_category_list($ml_product_id, ', ')) : __('Botanical care', 'mellluxe')); ?></p>
@@ -149,6 +133,7 @@ $ml_spotlight_titles = array(
                 <?php else : ?>
                     <p class="ml-empty-state"><?php echo esc_html__('The next small batch is being prepared.', 'mellluxe'); ?></p>
                 <?php endif; ?>
+            </div>
             </div>
         </div>
     </section>
@@ -178,9 +163,8 @@ $ml_spotlight_titles = array(
                 <?php endforeach; ?>
             </div>
 
-            <img class="ml-atelier-ritual__flowers" src="<?php echo esc_url($ml_journey . '/atelier-violets.webp'); ?>" width="900" height="900" alt="" aria-hidden="true" loading="lazy" data-ml-ritual-flowers>
 
-            <div class="ml-spotlight__copy">
+            <div class="ml-spotlight__copy" aria-live="polite">
                 <p data-ml-spotlight-description><?php echo esc_html__('Small-batch vegan care, composed as a daily ritual for skin and senses.', 'mellluxe'); ?></p>
                 <a class="ml-button ml-button--gold" href="<?php echo esc_url($ml_shop_url); ?>"><?php echo esc_html__('Shop skincare', 'mellluxe'); ?> <i data-lucide="arrow-right" aria-hidden="true"></i></a>
             </div>
@@ -196,7 +180,7 @@ $ml_spotlight_titles = array(
     <!-- 05 Ingredients -->
     <section class="ml-chapter ml-ingredients ml-section" id="chapter-ingredients" data-ml-chapter="05" aria-labelledby="ml-ingredients-title">
         <div class="ml-ingredients__media" data-ml-parallax>
-            <img src="<?php echo esc_url($ml_assets . '/mellluxe-ingredients-flatlay.webp'); ?>" alt="<?php echo esc_attr__('Violet flowers, raspberries, sage leaves, bergamot and botanical oil', 'mellluxe'); ?>" width="1440" height="960" loading="lazy">
+            <img src="<?php echo esc_url($ml_assets . '/herbs.webp'); ?>" alt="<?php echo esc_attr__('Violet flowers, raspberries, mint, lavender and botanical oil', 'mellluxe'); ?>" width="1440" height="960" loading="lazy">
         </div>
         <div class="ml-ingredients__content">
             <span class="ml-chapter-label" data-ml-reveal><?php echo esc_html__('Chapter 05 — Ingredients', 'mellluxe'); ?></span>
@@ -254,14 +238,12 @@ $ml_spotlight_titles = array(
                     </header>
                     <div class="ml-category-list">
                         <?php foreach (array_values($ml_categories) as $ml_index => $ml_category) :
-                            $ml_thumbnail_id = get_term_meta($ml_category->term_id, 'thumbnail_id', true);
-                            $ml_category_image = $ml_thumbnail_id ? wp_get_attachment_image_url($ml_thumbnail_id, 'large') : '';
                             ?>
                             <a class="ml-category-row" href="<?php echo esc_url(get_term_link($ml_category)); ?>" data-ml-reveal>
                                 <span class="ml-category-row__number">0<?php echo esc_html((string) ($ml_index + 1)); ?></span>
                                 <span class="ml-category-row__title"><?php echo esc_html($ml_category->name); ?></span>
                                 <span class="ml-category-row__count"><?php echo esc_html((string) $ml_category->count); ?> <?php echo esc_html__('products', 'mellluxe'); ?></span>
-                                <?php if ($ml_category_image) : ?><img src="<?php echo esc_url($ml_category_image); ?>" alt="" loading="lazy"><?php endif; ?>
+
                                 <i data-lucide="arrow-up-right" aria-hidden="true"></i>
                             </a>
                         <?php endforeach; ?>
@@ -278,14 +260,14 @@ $ml_spotlight_titles = array(
             <h2 id="ml-pillars-title" class="screen-reader-text"><?php echo esc_html__('Rituals and science', 'mellluxe'); ?></h2>
             <div class="ml-pillars__grid">
                 <article class="ml-pillar" data-ml-reveal>
-                    <div class="ml-pillar__media" aria-hidden="true"><img src="<?php echo esc_url($ml_img('ml-pillar-ritual.webp', 'mellluxe-pearl-texture.webp')); ?>" alt="" loading="lazy"></div>
+                    <div class="ml-pillar__media" aria-hidden="true"><img src="<?php echo esc_url($ml_assets . '/bath.webp'); ?>" alt="" loading="lazy"></div>
                     <span class="ml-kicker"><?php echo esc_html__('Mind · Body · Soul', 'mellluxe'); ?></span>
                     <h3><?php echo esc_html__('Rituals for Mind, Body & Soul', 'mellluxe'); ?></h3>
                     <p><?php echo esc_html__("At Mell Luxe, self-care isn't just a routine—it's a sacred pause. Our bath salts, body oils and scrubs are infused with natural botanicals and calming aromatherapy to relax your mind, nourish your skin and uplift your spirit. Each blend transforms ordinary moments into luxurious rituals of peace, grounding and renewal.", 'mellluxe'); ?></p>
                     <a class="ml-button ml-button--gold" href="<?php echo esc_url($ml_shop_url); ?>"><?php echo esc_html__('Shop skincare', 'mellluxe'); ?></a>
                 </article>
                 <article class="ml-pillar ml-pillar--alt" data-ml-reveal>
-                    <div class="ml-pillar__media" aria-hidden="true"><img src="<?php echo esc_url($ml_img('ml-pillar-science.webp', 'mellluxe-botanical-chroma.png')); ?>" alt="" loading="lazy"></div>
+                    <div class="ml-pillar__media" aria-hidden="true"><img src="<?php echo esc_url($ml_assets . '/drop.webp'); ?>" alt="" loading="lazy"></div>
                     <span class="ml-kicker"><?php echo esc_html__('Botanical science', 'mellluxe'); ?></span>
                     <h3><?php echo esc_html__('Where Nature Becomes Science', 'mellluxe'); ?></h3>
                     <p><?php echo esc_html__("True beauty is harmony. Our serums and facial oils unite plant-powered ingredients with clinically tested formulations to deliver visible, lasting results. Each product works in rhythm with your skin's natural balance restoring hydration, boosting radiance and revealing a healthier, more confident glow with every application.", 'mellluxe'); ?></p>
@@ -297,7 +279,11 @@ $ml_spotlight_titles = array(
 
     <!-- 08 Evening ritual -->
     <section class="ml-chapter ml-ritual ml-section" id="chapter-evening" data-ml-chapter="08" aria-labelledby="ml-ritual-title">
-        <img class="ml-ritual__media" src="<?php echo esc_url($ml_assets . '/mellluxe-dark-collection.webp'); ?>" alt="<?php echo esc_attr__('Mell Luxe botanical collection in a dark aubergine studio', 'mellluxe'); ?>" width="1600" height="900" loading="lazy">
+        <img class="ml-ritual__media" src="<?php echo esc_url($ml_assets . '/salt.webp'); ?>" alt="<?php echo esc_attr__('A scoop of blue mineral bath salts', 'mellluxe'); ?>" width="1600" height="900" loading="lazy">
+        <div class="field-minerals" aria-hidden="true">
+            <img loading="lazy" src="<?php echo esc_url($ml_assets . '/bath.webp'); ?>" alt="">
+            <canvas data-sculpture="minerals"></canvas>
+        </div>
         <div class="ml-ritual__content">
             <span class="ml-chapter-label ml-chapter-label--light" data-ml-reveal><?php echo esc_html__('Chapter 08 — Evening', 'mellluxe'); ?></span>
             <span class="ml-kicker" data-ml-reveal><?php echo esc_html__('Evening edit', 'mellluxe'); ?></span>
@@ -343,6 +329,11 @@ $ml_spotlight_titles = array(
             <span class="ml-chapter-label" data-ml-reveal><?php echo esc_html__('Chapter 10 — Voices', 'mellluxe'); ?></span>
             <span class="ml-kicker" data-ml-reveal><?php echo esc_html__('What our customers say', 'mellluxe'); ?></span>
             <h2 id="ml-testimonials-title" data-ml-reveal><?php echo esc_html__('Rituals people return to.', 'mellluxe'); ?></h2>
+            <div class="field-quote-controls" hidden>
+                <button type="button" aria-label="Previous review"><i data-lucide="arrow-left"></i></button>
+                <span aria-live="polite">01 / 03</span>
+                <button type="button" aria-label="Next review"><i data-lucide="arrow-right"></i></button>
+            </div>
             <div class="ml-testimonials__grid">
                 <figure data-ml-reveal>
                     <div aria-label="<?php echo esc_attr__('Five out of five stars', 'mellluxe'); ?>">★★★★★</div>
@@ -387,11 +378,7 @@ $ml_spotlight_titles = array(
                         ?>
                         <article class="ml-journal-card" data-ml-reveal>
                             <a href="<?php the_permalink(); ?>" class="ml-journal-card__image">
-                                <?php if (has_post_thumbnail()) {
-                                    the_post_thumbnail('large', array('loading' => 'lazy'));
-                                } else { ?>
-                                    <img src="<?php echo esc_url($ml_assets . '/mellluxe-pearl-texture.webp'); ?>" alt="" loading="lazy">
-                                <?php } ?>
+                                <img src="<?php echo esc_url(mellluxe_journal_art(get_the_ID())); ?>" alt="" loading="lazy">
                             </a>
                             <p><?php echo esc_html(get_the_date('j M Y')); ?></p>
                             <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
@@ -402,7 +389,7 @@ $ml_spotlight_titles = array(
                 else :
                     ?>
                     <article class="ml-journal-card ml-journal-card--placeholder" data-ml-reveal>
-                        <img src="<?php echo esc_url($ml_assets . '/mellluxe-pearl-texture.webp'); ?>" alt="" loading="lazy">
+                        <img src="<?php echo esc_url($ml_assets . '/paper.webp'); ?>" alt="" loading="lazy">
                         <p><?php echo esc_html__('Ingredient note', 'mellluxe'); ?></p>
                         <h3><?php echo esc_html__('Why texture matters in a daily ritual', 'mellluxe'); ?></h3>
                     </article>
@@ -413,7 +400,7 @@ $ml_spotlight_titles = array(
 
     <!-- 12 Finale CTA -->
     <section class="ml-chapter ml-finale ml-section" id="chapter-finale" data-ml-chapter="12" aria-labelledby="ml-finale-title">
-        <div class="ml-finale__bg" aria-hidden="true"><img src="<?php echo esc_url($ml_img('ml-cta-finale.webp', 'mellluxe-pearl-texture.webp')); ?>" alt="" loading="lazy"></div>
+        <div class="ml-finale__bg" aria-hidden="true"><img src="<?php echo esc_url($ml_assets . '/moon.webp'); ?>" alt="" loading="lazy"></div>
         <div class="ml-container ml-finale__inner">
             <span class="ml-chapter-label ml-chapter-label--light" data-ml-reveal><?php echo esc_html__('Chapter 12 — Begin', 'mellluxe'); ?></span>
             <h2 id="ml-finale-title" data-ml-reveal><?php echo esc_html__('Are you ready to begin a ritual that restores the balance between nature and beauty?', 'mellluxe'); ?></h2>

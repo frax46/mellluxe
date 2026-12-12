@@ -3,9 +3,9 @@
 if (is_user_logged_in()) { wp_safe_redirect(home_url('/my-account/')); exit; }
 get_header();
 ?>
-<main id="primary" class="site-main ml-auth-page">
+<main id="primary" data-field="login" class="site-main ml-auth-page">
     <section class="ml-auth-layout">
-        <div class="ml-auth-layout__media"><img src="<?php echo esc_url(get_template_directory_uri() . '/images/generated/mellluxe-2026/mellluxe-ritual-portrait.webp'); ?>" alt="Mell Luxe serum and cream ritual" width="960" height="1200"></div>
+        <div class="ml-auth-layout__media"><img src="<?php echo esc_url(get_template_directory_uri() . '/images/field/rose.webp'); ?>" alt="Mell Luxe beauty serum and roses" width="960" height="1200"></div>
         <div class="ml-auth-layout__form">
             <span class="ml-kicker">Your account</span><h1>Welcome back.</h1><p>Sign in to your Mell Luxe account to see orders and manage your details.</p>
             <?php

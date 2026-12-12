@@ -5,7 +5,7 @@
         <div class="ml-journal__grid">
             <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
                 <article class="ml-journal-card">
-                    <a class="ml-journal-card__image" href="<?php the_permalink(); ?>"><?php if (has_post_thumbnail()) the_post_thumbnail('large', array('loading' => 'lazy')); ?></a>
+                    <a class="ml-journal-card__image" href="<?php the_permalink(); ?>"><img src="<?php echo esc_url(mellluxe_journal_art(get_the_ID())); ?>" alt="" loading="lazy"></a>
                     <p><?php echo esc_html(get_the_date('j M Y')); ?></p>
                     <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
                     <p class="ml-card-excerpt"><?php echo esc_html(wp_trim_words(get_the_excerpt(), 22)); ?></p>

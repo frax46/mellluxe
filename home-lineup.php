@@ -1,10 +1,11 @@
 <?php
 defined('ABSPATH') || exit;
-$media = get_template_directory_uri() . '/images/range/';
+$media = get_template_directory_uri() . '/images/field/';
 $range = mellluxe_lineup();
 ?>
 <section class="garden-shelf">
 <div class="shelf-controls">
+    <span class="shelf-count" aria-live="polite">01 / 06</span>
     <button type="button" aria-label="Previous product"><i data-lucide="arrow-left"></i></button>
     <button type="button" aria-label="Next product"><i data-lucide="arrow-right"></i></button>
 </div>

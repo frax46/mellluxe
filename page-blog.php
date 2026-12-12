@@ -4,10 +4,10 @@ get_header();
 $ml_uri = get_template_directory_uri();
 $ml_query = new WP_Query(array('post_type' => 'post', 'post_status' => 'publish', 'paged' => max(1, get_query_var('paged')), 'posts_per_page' => 9));
 ?>
-<main id="primary" class="site-main">
+<main id="primary" data-field="blog" class="site-main">
     <header class="ml-page-hero ml-page-hero--image">
         <?php if (has_post_thumbnail()) : the_post_thumbnail('full'); else : ?>
-        <img src="<?php echo esc_url(get_template_directory_uri() . '/images/generated/journey/ml-chapter-botanical.webp'); ?>" alt="">
+        <img src="<?php echo esc_url(get_template_directory_uri() . '/images/field/violets.webp'); ?>" alt="">
         <?php endif; ?>
         <div class="ml-container ml-page-hero__content">
             <span class="ml-kicker">The journal</span>
@@ -28,7 +28,7 @@ $ml_query = new WP_Query(array('post_type' => 'post', 'post_status' => 'publish'
             <?php if ($ml_query->have_posts()) : while ($ml_query->have_posts()) : $ml_query->the_post(); ?>
                 <article class="ml-journal-card">
                     <a class="ml-journal-card__image" href="<?php the_permalink(); ?>">
-                        <?php if (has_post_thumbnail()) { the_post_thumbnail('large', array('loading' => 'lazy')); } else { ?><img src="<?php echo esc_url($ml_uri . '/images/generated/mellluxe-2026/mellluxe-pearl-texture.webp'); ?>" alt="" loading="lazy"><?php } ?>
+                        <img src="<?php echo esc_url(mellluxe_journal_art(get_the_ID())); ?>" alt="" loading="lazy">
                     </a>
                     <p><?php echo esc_html(get_the_date('j M Y')); ?></p>
                     <h2><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>

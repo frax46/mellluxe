@@ -99,6 +99,7 @@ function mellluxe_scripts() {
 
     wp_enqueue_style('ml-garden', $theme_uri . '/assets/css/garden.css', array(), filemtime($theme_dir . '/assets/css/garden.css'));
     wp_enqueue_script('lucide', 'https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js', array(), '0.468.0', true);
+    wp_enqueue_style('ml-field', $theme_uri . '/assets/css/field.css', array('ml-garden'), filemtime($theme_dir . '/assets/css/field.css'));
     wp_enqueue_script('ml-garden', $theme_uri . '/js/garden.js', array('lucide'), filemtime($theme_dir . '/js/garden.js'), true);
 
     // Comment reply script
@@ -1257,15 +1258,20 @@ add_action('save_post_page', static function ($post_id) {
     }
 });
 
+function mellluxe_journal_art($id) {
+    $plates = array('paper', 'drop', 'salt', 'pinkcream', 'rose', 'herbs', 'violets');
+    return get_template_directory_uri() . '/images/field/' . $plates[absint($id) % count($plates)] . '.webp';
+}
+
 /** Name, display photograph, detail photograph and default WooCommerce slug. */
 function mellluxe_lineup() {
     return array(
-        array('Anti-Ageing Lip Polish', 'lip', 'pink', 'anti-aging-lip-polish'),
-        array('Beard Oil', 'oil', 'beard', 'beard-oil'),
-        array('Muscle Soak Luxury Bath Salts', 'blue', 'salt', 'muscle-soak-luxury-bath-salts'),
-        array('Brow, Lash & Nail Beauty Serum', 'serum', 'flower', 'brow-lash-nail-beauty-serum'),
-        array('Hand & Body Regen Polish', 'polish', 'gold', 'hand-body-regen-polish'),
-        array('Superfood Facial Cleansing Dough', 'dough', 'green', 'superfood-facial-cleansing-dough'),
+        array('Anti-Ageing Lip Polish', 'lip', 'pinkcream', 'anti-aging-lip-polish'),
+        array('Beard Oil', 'oil', 'wild', 'beard-oil'),
+        array('Muscle Soak Luxury Bath Salts', 'blue', 'bath', 'muscle-soak-luxury-bath-salts'),
+        array('Brow, Lash & Nail Beauty Serum', 'serum', 'rose', 'brow-lash-nail-beauty-serum'),
+        array('Hand & Body Regen Polish', 'polish', 'polish', 'hand-body-regen-polish'),
+        array('Superfood Facial Cleansing Dough', 'dough', 'cleanse', 'superfood-facial-cleansing-dough'),
     );
 }
 
@@ -1277,7 +1283,7 @@ function mellluxe_range_fallback($item) {
     foreach (mellluxe_lineup() as list($name, $photo, $detail, $slug)) {
         $match = get_theme_mod('ml_range_' . $photo, $slug);
         if ($match && $match === $item->get_slug()) {
-            return get_template_directory_uri() . '/images/range/' . $photo . '.webp';
+            return get_template_directory_uri() . '/images/field/' . $photo . '.webp';
         }
     }
     return '';
@@ -1285,7 +1291,7 @@ function mellluxe_range_fallback($item) {
 
 add_filter('woocommerce_product_get_image', static function ($html, $item, $size, $attr, $placeholder) {
     $source = $placeholder && !is_admin() ? mellluxe_range_fallback($item) : '';
-    return $source ? sprintf('<img loading="lazy" width="920" height="920" src="%s" alt="%s">', esc_url($source), esc_attr($item->get_name())) : $html;
+    return $source ? sprintf('<img loading="lazy" width="520" height="520" src="%s" alt="%s">', esc_url($source), esc_attr($item->get_name())) : $html;
 }, 10, 5);
 
 add_filter('woocommerce_single_product_image_thumbnail_html', static function ($html, $image_id) {

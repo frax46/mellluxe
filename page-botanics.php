@@ -3,10 +3,10 @@
 get_header();
 $ml_uri = get_template_directory_uri();
 ?>
-<main id="primary" class="site-main">
+<main id="primary" data-field="botanics" class="site-main">
     <header class="ml-page-hero ml-page-hero--image ml-page-hero--botanics">
         <?php if (has_post_thumbnail()) : the_post_thumbnail('full'); else : ?>
-        <img src="<?php echo esc_url($ml_uri . '/images/generated/mellluxe-2026/mellluxe-ingredients-flatlay.webp'); ?>" alt="Mell Luxe botanical ingredients including violet, raspberry, sage and bergamot" width="1440" height="960">
+        <img src="<?php echo esc_url($ml_uri . '/images/field/herbs.webp'); ?>" alt="Mell Luxe botanical ingredients including violet, raspberry, mint and lavender" width="1440" height="960">
         <?php endif; ?>
         <div class="ml-container ml-page-hero__content">
             <span class="ml-kicker">Botanics collection</span>

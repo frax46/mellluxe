@@ -2,12 +2,12 @@
 /** Template Name: About Page */
 get_header();
 $ml_uri = get_template_directory_uri();
-$ml_slides = $ml_uri . '/images/slides';
+$ml_slides = $ml_uri . '/images/field';
 ?>
-<main id="primary" class="site-main ml-about-page">
+<main id="primary" data-field="about" class="site-main ml-about-page">
     <header class="ml-page-hero ml-page-hero--image">
         <?php if (has_post_thumbnail()) : the_post_thumbnail('full'); else : ?>
-        <img src="<?php echo esc_url($ml_uri . '/images/generated/mellluxe-2026/mellluxe-ritual-portrait.webp'); ?>" alt="Mell Luxe serum and cream with violet botanicals" width="960" height="1200">
+        <img src="<?php echo esc_url($ml_uri . '/images/field/craft.webp'); ?>" alt="Blending Mell Luxe beauty serum" width="960" height="1200">
         <?php endif; ?>
         <div class="ml-container ml-page-hero__content">
             <span class="ml-kicker">Get to know Mell's cause</span>
@@ -42,7 +42,7 @@ $ml_slides = $ml_uri . '/images/slides';
             </button>
 
             <div class="ml-cause-slider__track" data-ml-cause-track>
-                <article class="ml-cause-slide is-active" data-ml-cause-slide style="--ml-cause-bg: url('<?php echo esc_url($ml_slides . '/1.jpeg'); ?>')">
+                <article class="ml-cause-slide is-active" data-ml-cause-slide style="--ml-cause-bg: url('<?php echo esc_url($ml_slides . '/violets.webp'); ?>')">
                     <div class="ml-cause-slide__overlay">
                         <div class="ml-cause-slide__inner">
                             <h2><?php echo esc_html__('We Can Make a Difference', 'mellluxe'); ?></h2>
@@ -53,7 +53,7 @@ $ml_slides = $ml_uri . '/images/slides';
                     </div>
                 </article>
 
-                <article class="ml-cause-slide" data-ml-cause-slide style="--ml-cause-bg: url('<?php echo esc_url($ml_slides . '/2.jpeg'); ?>')" hidden>
+                <article class="ml-cause-slide" data-ml-cause-slide style="--ml-cause-bg: url('<?php echo esc_url($ml_slides . '/paper.webp'); ?>')" hidden>
                     <div class="ml-cause-slide__overlay">
                         <div class="ml-cause-slide__inner">
                             <h2><?php echo esc_html__('We Only Have One Home', 'mellluxe'); ?></h2>
@@ -64,7 +64,7 @@ $ml_slides = $ml_uri . '/images/slides';
                     </div>
                 </article>
 
-                <article class="ml-cause-slide" data-ml-cause-slide style="--ml-cause-bg: url('<?php echo esc_url($ml_slides . '/3.jpeg'); ?>')" hidden>
+                <article class="ml-cause-slide" data-ml-cause-slide style="--ml-cause-bg: url('<?php echo esc_url($ml_slides . '/cleanse.webp'); ?>')" hidden>
                     <div class="ml-cause-slide__overlay">
                         <div class="ml-cause-slide__inner">
                             <h2><?php echo esc_html__('By Finding Ways to Work Together', 'mellluxe'); ?></h2>
@@ -89,7 +89,7 @@ $ml_slides = $ml_uri . '/images/slides';
     </section>
 
     <section class="ml-story-cta">
-        <img src="<?php echo esc_url($ml_uri . '/images/generated/mellluxe-2026/mellluxe-dark-collection.webp'); ?>" alt="Mell Luxe botanical skincare collection" width="1600" height="900">
+        <img src="<?php echo esc_url($ml_uri . '/images/field/moon.webp'); ?>" alt="Mell Luxe botanical skincare collection" width="1600" height="900">
         <div class="ml-container ml-story-cta__content"><span class="ml-kicker">Choose with purpose</span><h2>Ready to make a difference?</h2><p>Discover natural, vegan and ethically made rituals designed for skin, senses and a lighter footprint.</p><div class="ml-actions"><a class="ml-button ml-button--light" href="<?php echo esc_url(class_exists('WooCommerce') ? wc_get_page_permalink('shop') : home_url('/shop/')); ?>">Shop now</a><a class="ml-text-link ml-text-link--light" href="mailto:mellluxe.info@gmail.com">Get in touch <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div>
     </section>
 </main>

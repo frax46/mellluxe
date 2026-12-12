@@ -8,17 +8,18 @@ define('MELLLUXE_JOURNEY', true);
 add_action('wp_enqueue_scripts', static function () use ($edit_uri) {
     $dir = get_template_directory();
     wp_enqueue_style('ml-journey', $edit_uri . '/assets/css/journey.css', array('ml-garden'), filemtime($dir . '/assets/css/journey.css'));
+    wp_enqueue_script('ml-chapters', $edit_uri . '/js/chapters.js', array('ml-garden'), filemtime($dir . '/js/chapters.js'), true);
     wp_enqueue_script('ml-journey', $edit_uri . '/js/journey.js', array('ml-garden'), filemtime($dir . '/js/journey.js'), true);
 });
 get_header();
 
-$photos = $edit_uri . '/images/home-edit/';
+$photos = $edit_uri . '/images/field/';
 $shop = function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/shop/');
 $gifts = home_url('/gift-card/');
 $collections = array(
-    array('Skincare', 'ml-hero-primary', $shop),
-    array('Botanics', 'ml-chapter-botanical', home_url('/botanics/')),
-    array('Gift sets', 'mellluxe-dark-collection', $gifts),
+    array('Skincare', 'rose', $shop),
+    array('Botanics', 'violets', home_url('/botanics/')),
+    array('Gift sets', 'gifts', $gifts),
 );
 $arrow = '<svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9h22m-7-7 7 7-7 7"/></svg>';
 ?>
@@ -28,9 +29,9 @@ $arrow = '<svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="cu
     <div class="journey-track">
     <section class="me-hero" aria-label="Mell Luxe botanical care">
         <div class="garden-gallery" aria-hidden="true">
-            <img fetchpriority="high" class="current" src="<?php echo esc_url($edit_uri . '/images/garden.webp'); ?>" alt="Mell Luxe Beard Oil among wildflowers in the morning sun">
-            <img aria-hidden="true" loading="lazy" src="<?php echo esc_url($photos . 'mellluxe-dark-collection.webp'); ?>" alt="Mell Luxe botanical skincare collection">
-            <img aria-hidden="true" loading="lazy" src="<?php echo esc_url($photos . 'ml-chapter-botanical.webp'); ?>" alt="Violets, raspberries and sage">
+            <img fetchpriority="high" class="current" src="<?php echo esc_url($edit_uri . '/images/field/wild.webp'); ?>" alt="Mell Luxe Beard Oil beside a stream of rippling water">
+            <img aria-hidden="true" loading="lazy" src="<?php echo esc_url($photos . 'gifts.webp'); ?>" alt="Mell Luxe botanical skincare collection">
+            <img aria-hidden="true" loading="lazy" src="<?php echo esc_url($photos . 'violets.webp'); ?>" alt="Dew on wild violets">
         </div>
         <div class="journey-art" aria-hidden="true">
             <canvas data-logo="<?php echo esc_url($edit_uri . '/images/System Images/new-logo.png'); ?>"
@@ -87,7 +88,10 @@ $arrow = '<svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="cu
         <?php get_template_part('home-lineup'); ?>
     </section>
     <section class="me-story" aria-labelledby="me-story-title">
-        <img loading="lazy" src="<?php echo esc_url($photos . 'ml-pillar-science.webp'); ?>" alt="Botanical oils in glass vessels in warm sunlight">
+        <figure class="field-workshop">
+            <img loading="lazy" src="<?php echo esc_url($photos . 'craft.webp'); ?>" alt="Blending a bottle of golden botanical oil">
+            <img loading="lazy" src="<?php echo esc_url($photos . 'drop.webp'); ?>" alt="">
+        </figure>
         <div>
             <span class="me-label">Our story</span>
             <h2 id="me-story-title">Made in small batches,<br><em>by hand.</em></h2>

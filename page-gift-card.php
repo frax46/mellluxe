@@ -3,10 +3,10 @@
 get_header();
 $ml_uri = get_template_directory_uri();
 ?>
-<main id="primary" class="site-main">
+<main id="primary" data-field="gift-card" class="site-main">
     <header class="ml-page-hero ml-page-hero--image">
         <?php if (has_post_thumbnail()) : the_post_thumbnail('full'); else : ?>
-        <img src="<?php echo esc_url($ml_uri . '/images/generated/mellluxe-2026/mellluxe-dark-collection.webp'); ?>" alt="Mell Luxe gift collection on aubergine pedestals" width="1600" height="900">
+        <img src="<?php echo esc_url($ml_uri . '/images/field/gifts.webp'); ?>" alt="Mell Luxe gift collection in a violet gift box" width="1600" height="900">
         <?php endif; ?>
         <div class="ml-container ml-page-hero__content">
             <span class="ml-kicker">Thoughtful gift sets</span>
