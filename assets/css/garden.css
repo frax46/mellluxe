@@ -104,8 +104,8 @@ button {padding:0;border:none;background:none}
 .me-scroll svg {height:21px}
 .garden-controls,.shelf-controls {display:flex;gap:12px;align-items:center}
 .garden-controls {right:5vw;font-size:12px;letter-spacing:.09em}
-.garden-controls button,.shelf-controls button,.ml-cause-slider__nav,.range-view button {width:46px;height:46px;display:grid;place-items:center;border:1px solid;border-radius:50%}
-.garden-controls button:hover,.shelf-controls button:hover,.ml-cause-slider__nav:hover,.range-view button:hover {background:var(--paper);color:var(--ink)}
+.garden-controls button,.shelf-controls button,.ml-cause-slider__nav {width:46px;height:46px;display:grid;place-items:center;border:1px solid;border-radius:50%}
+.garden-controls button:hover,.shelf-controls button:hover,.ml-cause-slider__nav:hover:hover {background:var(--paper);color:var(--ink)}
 .garden-controls progress {width:80px;height:2px;appearance:none;border:0;background:#ffffff65}
 .garden-controls progress::-webkit-progress-bar {background:transparent}
 .garden-controls progress::-webkit-progress-value {background:var(--paper)}
@@ -131,14 +131,6 @@ button {padding:0;border:none;background:none}
 .range-stage {overflow:hidden;background:#f1eee5}
 .range-stage img {width:100%;aspect-ratio:1;object-fit:cover;mix-blend-mode:multiply;filter:brightness(1.08);transition:transform .55s}
 .range-link {font:500 clamp(22px,1.8vw,32px)/1.1 var(--serif);padding-top:16px}
-.range-link:before {content:"";position:absolute;inset:0}
-.range-link b {font:400 21px var(--sans)}
-.range-view {margin:auto;width:min(92vw,490px);background:var(--paper);color:var(--ink);border:0;padding:24px;text-align:center;max-height:92dvh}
-.range-view img {height:min(44vh,420px);margin:auto;object-fit:contain;mix-blend-mode:multiply}
-.range-view h2 {font-size:40px;margin:20px 0}
-.range-view a {background:var(--ink);color:white}
-.range-view button {position:absolute;right:16px;top:16px;z-index:1;background:var(--paper);font-size:24px}
-.range-view::backdrop {background:#101609ab}
 
 /* Editorial layouts */
 .me-story,.ml-ingredients,.ml-auth-layout,.ml-page-hero--image,.ml-chapter--invite,.ml-story-band__grid,.ml-intro__grid,.ml-pillars__grid,.ml-footer__contact {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}

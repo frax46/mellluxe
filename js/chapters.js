@@ -22,11 +22,16 @@
     }
     function count() {
         const count = document.querySelector('.shelf-count');
+        const controls = shelf.previousElementSibling;
+        controls.classList.toggle('fits', shelf.scrollWidth <= shelf.clientWidth + 1);
+        const left = shelf.getBoundingClientRect().left;
         const visible = [...shelf.children].map((item,i) => {
-            const x = item.getBoundingClientRect().left - shelf.getBoundingClientRect().left;
-            return x >= -2 && x < shelf.clientWidth - 2 ? number(i+1) : null;
+            const x = item.getBoundingClientRect().left - left;
+            return x >= -2 && x + item.offsetWidth / 2 < shelf.clientWidth ? number(i+1) : null;
         }).filter(Boolean);
-        if (visible.length) count.textContent = visible[0] + (visible.length>1 ? '–'+visible.at(-1) : '') + ' / ' + number(shelf.children.length);
+        if (!visible.length) return;
+        const label = visible[0] + (visible.length>1 ? '–'+visible.at(-1) : '') + ' / ' + number(shelf.children.length);
+        if (count.textContent !== label) count.textContent = label;
     }
     if (shelf) {
         shelf.addEventListener('scroll',count,{passive:true});
@@ -77,11 +82,11 @@
         }
         schedule();
     },{rootMargin:'160px'});
-    document.querySelectorAll('.ml-chapter,.me-grid,.me-story').forEach(el => observer.observe(el));
+    document.querySelectorAll('.ml-chapter,.me-grid,.me-story,.garden-shelf').forEach(el => observer.observe(el));
     function layout() {
         ritual.classList.toggle('scrub',!reduced.matches);
         if (ritual.firstElementChild.offsetHeight > innerHeight + 2) ritual.classList.remove('scrub');
-        if (reduced.matches) document.querySelectorAll('.ml-chapter,.me-grid,.me-story').forEach(el => el.style.removeProperty('--pass'));
+        if (reduced.matches) document.querySelectorAll('.ml-chapter,.me-grid,.me-story,.garden-shelf').forEach(el => el.style.removeProperty('--pass'));
         schedule();
     }
     reduced.addEventListener('change',layout);

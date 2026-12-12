@@ -465,7 +465,7 @@ function mellluxe_customize_register($wp_customize) {
         'type' => 'email',
     ));
 
-    foreach (mellluxe_lineup() as list($name, $photo, $detail, $slug)) {
+    foreach (mellluxe_lineup() as list($name, $photo, $store_slug, $slug)) {
         $key = 'ml_range_' . $photo;
         $wp_customize->add_setting($key, array('default' => $slug, 'sanitize_callback' => 'sanitize_title'));
         $wp_customize->add_control($key, array(
@@ -1263,15 +1263,15 @@ function mellluxe_journal_art($id) {
     return get_template_directory_uri() . '/images/field/' . $plates[absint($id) % count($plates)] . '.webp';
 }
 
-/** Name, display photograph, detail photograph and default WooCommerce slug. */
+/** Name, display photograph, verified live slug and default WooCommerce slug. */
 function mellluxe_lineup() {
     return array(
-        array('Anti-Ageing Lip Polish', 'lip', 'pinkcream', 'anti-aging-lip-polish'),
-        array('Beard Oil', 'oil', 'wild', 'beard-oil'),
-        array('Muscle Soak Luxury Bath Salts', 'blue', 'bath', 'muscle-soak-luxury-bath-salts'),
-        array('Brow, Lash & Nail Beauty Serum', 'serum', 'rose', 'brow-lash-nail-beauty-serum'),
-        array('Hand & Body Regen Polish', 'polish', 'polish', 'hand-body-regen-polish'),
-        array('Superfood Facial Cleansing Dough', 'dough', 'cleanse', 'superfood-facial-cleansing-dough'),
+        array('Anti-Ageing Lip Polish', 'lip', 'anti-ageing-lip-polish-scrub-hyaluronic', 'anti-aging-lip-polish'),
+        array('Beard Oil', 'oil', 'vegan-taming-beard-oil', 'beard-oil'),
+        array('Muscle Soak Luxury Bath Salts', 'blue', 'muscle-soak-luxury-bath-salts', 'muscle-soak-luxury-bath-salts'),
+        array('Brow, Lash & Nail Beauty Serum', 'serum', '', 'brow-lash-nail-beauty-serum'),
+        array('Hand & Body Regen Polish', 'polish', 'hand-body-regen-polish', 'hand-body-regen-polish'),
+        array('Superfood Facial Cleansing Dough', 'dough', 'superfood-facial-cleansing-dough', 'superfood-facial-cleansing-dough'),
     );
 }
 
@@ -1280,9 +1280,9 @@ function mellluxe_range_fallback($item) {
     if (!$item instanceof WC_Product || !$item->is_type('simple') || $item->get_image_id()) {
         return '';
     }
-    foreach (mellluxe_lineup() as list($name, $photo, $detail, $slug)) {
+    foreach (mellluxe_lineup() as list($name, $photo, $store_slug, $slug)) {
         $match = get_theme_mod('ml_range_' . $photo, $slug);
-        if ($match && $match === $item->get_slug()) {
+        if ($match && ($match === $item->get_slug() || ($match === $slug && $store_slug === $item->get_slug()))) {
             return get_template_directory_uri() . '/images/field/' . $photo . '.webp';
         }
     }

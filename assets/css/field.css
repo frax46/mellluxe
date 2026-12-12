@@ -7,11 +7,39 @@
 #primary .me-grid a:first-child img {object-position:69%}
 #primary .me-grid img {scale:1.16;translate:0 calc((var(--pass) - .5)*15%)}
 #primary .me-grid a:nth-child(2) img {translate:0 calc((.5 - var(--pass))*15%)}
-#primary .garden-shelf {background:#f4e9e1;padding:4vw var(--gutter)}
+/* The collection already supplies the page gutter. Keep the shelf inset local. */
+#primary .garden-shelf {--rail-gap:clamp(16px,2vw,38px);background:#f4e9e1;padding:clamp(20px,3.2vw,56px);margin-top:clamp(36px,5vw,84px)}
+.garden-shelf .shelf-controls {margin-bottom:24px}
+.garden-shelf .shelf-controls h3 {margin-right:auto;font:500 clamp(34px,3.5vw,64px)/1.05 var(--serif)}
+.garden-shelf .shelf-count {margin-right:12px}
+.garden-shelf .fits :is(button,.shelf-count) {display:none}
+.garden-shelf .range {gap:var(--rail-gap);scrollbar-width:none;padding:0 0 14px}
+.garden-shelf .range::-webkit-scrollbar {display:none}
+.garden-shelf .range-item {flex:0 0 calc((100% - 2 * var(--rail-gap))/3);min-width:0;padding-block:14px}
+.garden-shelf .range-item:focus-visible {outline-offset:-3px}
+#primary .garden-shelf .range-stage {display:block;aspect-ratio:1;border-radius:5px 5px 18% 5px}
+#primary .garden-shelf img {display:block;height:100%;width:100%;mix-blend-mode:normal;filter:none}
+.garden-shelf .range-link {gap:14px;align-items:flex-start;padding:18px 0 0;font:500 clamp(24px,2.1vw,36px)/1.12 var(--serif);text-wrap:balance}
+.garden-shelf .range-link svg {flex:none;width:26px;height:26px;stroke-width:1.4;transition:transform .35s}
+.garden-shelf .range-enquiry {display:block;width:fit-content;font-size:14px;text-decoration:underline;text-underline-offset:5px;padding:12px 0}
+@media (prefers-reduced-motion:no-preference) {
+    .garden-shelf .range-item {--drift:1}
+    .garden-shelf .range-item:nth-child(even) {--drift:-1}
+    .garden-shelf .range-stage {translate:0 calc((var(--pass) - .5)*var(--drift)*24px)}
+    #primary .garden-shelf img {scale:1.10;translate:0 calc((.5 - var(--pass))*var(--drift)*9%)}
+    .garden-shelf .range-item:is(:hover,:focus-visible) svg {transform:translate(3px,-3px)}
+}
+@media (max-width:960px) {
+    .garden-shelf .range-item {flex-basis:calc((100% - var(--rail-gap))/2)}
+}
+@media (max-width:600px) {
+    .garden-shelf .range-item {flex-basis:85%}
+    .garden-shelf .shelf-controls {display:grid;grid-template-columns:1fr auto auto;gap:6px 10px;margin-bottom:6px}
+    .garden-shelf .shelf-controls h3 {grid-column:1/-1}
+    .garden-shelf .range-link {font-size:24px}
+}
 .shelf-count,.field-number,.field-quote-controls span {font:500 13px var(--sans);letter-spacing:.13em;font-variant-numeric:tabular-nums}
 .shelf-count {margin-right:auto}
-#primary .range-stage img {mix-blend-mode:normal;filter:none}
-#primary .range-stage {border-radius:4px 4px 20% 4px}
 #primary .me-story {background:#f8e2d8;color:#562d27;padding:6vw var(--gutter);align-items:center}
 .field-workshop {position:relative;width:88%;margin:0}
 .field-workshop img {width:100%;border-radius:48% 48% 0 0}
@@ -25,7 +53,7 @@
 #chapter-invite .mx-promise {background:transparent}
 #chapter-invite .ml-invite {margin:5vw;padding:6vw 4vw;border-radius:50% 50% 0 0 / 22% 22% 0 0;background:#fff7e9f5;text-align:center}
 #chapter-invite .ml-invite .ml-button-row {justify-content:center}
-#chapter-approach {background:radial-gradient(ellipse at center,#e8d6f5,#faf5ed 70%)}
+#chapter-approach {overflow:clip;background:radial-gradient(ellipse at center,#e8d6f5,#faf5ed 70%)}
 #chapter-approach .ml-intro__grid {align-items:center;gap:2vw}
 .field-specimen,.field-minerals {position:relative;aspect-ratio:1;width:100%;margin:0}
 .field-specimen img,.field-minerals img {position:absolute;inset:5%;width:90%;height:90%;object-fit:cover;border-radius:50%;transition:opacity .4s}
