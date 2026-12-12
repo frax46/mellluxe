@@ -4,6 +4,12 @@
  */
 
 $edit_uri = get_template_directory_uri();
+define('MELLLUXE_JOURNEY', true);
+add_action('wp_enqueue_scripts', static function () use ($edit_uri) {
+    $dir = get_template_directory();
+    wp_enqueue_style('ml-journey', $edit_uri . '/assets/css/journey.css', array('ml-garden'), filemtime($dir . '/assets/css/journey.css'));
+    wp_enqueue_script('ml-journey', $edit_uri . '/js/journey.js', array('ml-garden'), filemtime($dir . '/js/journey.js'), true);
+});
 get_header();
 
 $photos = $edit_uri . '/images/home-edit/';
@@ -19,37 +25,52 @@ $arrow = '<svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="cu
 <main id="primary">
 <div class="me-home">
 
-    <section class="me-hero" aria-labelledby="me-title">
-        <div class="garden-gallery">
+    <div class="journey-track">
+    <section class="me-hero" aria-label="Mell Luxe botanical care">
+        <div class="garden-gallery" aria-hidden="true">
             <img fetchpriority="high" class="current" src="<?php echo esc_url($edit_uri . '/images/garden.webp'); ?>" alt="Mell Luxe Beard Oil among wildflowers in the morning sun">
             <img aria-hidden="true" loading="lazy" src="<?php echo esc_url($photos . 'mellluxe-dark-collection.webp'); ?>" alt="Mell Luxe botanical skincare collection">
             <img aria-hidden="true" loading="lazy" src="<?php echo esc_url($photos . 'ml-chapter-botanical.webp'); ?>" alt="Violets, raspberries and sage">
         </div>
+        <div class="journey-art" aria-hidden="true">
+            <canvas data-logo="<?php echo esc_url($edit_uri . '/images/System Images/new-logo.png'); ?>"
+                    data-module="<?php echo esc_url($edit_uri . '/js/serum.js?v=' . filemtime(get_template_directory() . '/js/serum.js')); ?>"></canvas>
+        </div>
         <div class="me-copy">
-            <span class="me-label"><?php echo esc_html(get_theme_mod('ml_eyebrow', 'Handcrafted in Norfolk')); ?></span>
-            <h1 id="me-title"><?php echo esc_html(get_theme_mod('ml_title', 'Botanical care.')); ?><br><em><?php echo esc_html(get_theme_mod('ml_italic', 'Everyday luxury.')); ?></em></h1>
-            <p><?php echo esc_html(get_theme_mod('ml_intro', 'Discover small-batch vegan creams, botanical oils and gifts for a little time to yourself.')); ?></p>
+            <div class="journey-panel">
+                <span class="me-label"><?php echo esc_html(get_theme_mod('ml_eyebrow', 'Handcrafted in Norfolk')); ?></span>
+                <h1 id="me-title"><?php echo esc_html(get_theme_mod('ml_title', 'Botanical care.')); ?><br><em><?php echo esc_html(get_theme_mod('ml_italic', 'Everyday luxury.')); ?></em></h1>
+                <p><?php echo esc_html(get_theme_mod('ml_intro', 'Discover small-batch vegan creams, botanical oils and gifts for a little time to yourself.')); ?></p>
+            </div>
+            <div class="journey-panel" hidden>
+                <span class="me-label">Vegan &amp; cruelty-free</span>
+                <h2>100% <em>natural.</em></h2>
+                <p>Violet, raspberry, sage, bergamot and carefully selected plant oils bring texture and character to each formula.</p>
+            </div>
+            <div class="journey-panel" hidden>
+                <span class="me-label">Palm oil-free</span>
+                <h2>Handmade<br><em>in the UK.</em></h2>
+                <p>At our Norfolk studio, we blend plant oils and botanical extracts into creams and oils for everyday use.</p>
+            </div>
             <div class="me-actions">
                 <a class="me-button" href="<?php echo esc_url($shop); ?>">Shop skincare <?php echo $arrow; ?></a>
                 <a class="me-link" href="<?php echo esc_url($gifts); ?>">Explore gifts</a>
             </div>
         </div>
-        <div class="garden-controls" role="group" aria-label="Campaign photographs">
-            <span aria-live="polite">01</span><progress max="3" value="1" aria-label="Current image"></progress><span>03</span>
-            <button type="button" aria-label="Previous photo"><i data-lucide="arrow-left"></i></button>
-            <button type="button" aria-label="Next photo"><i data-lucide="arrow-right"></i></button>
+        <div class="garden-controls" role="group" aria-label="Our botanical journey">
+            <span aria-live="polite">01</span><progress max="3" value="1" aria-label="Current scene"></progress><span>03</span>
+            <button type="button" aria-label="Previous scene"><i data-lucide="arrow-left"></i></button>
+            <button type="button" aria-label="Next scene"><i data-lucide="arrow-right"></i></button>
         </div>
         <a class="me-scroll" href="#me-collections">
             <svg width="18" height="27" viewBox="0 0 18 27" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 1v24m-7-8 7 8 7-8"/></svg>
             Explore collections
         </a>
     </section>
-    <ul class="me-values" aria-label="Our commitments">
-        <li><svg viewBox="0 0 32 32"><path d="M7 24C-2 6 19 10 27 3c2 18-7 25-18 21M4 29l16-16m-8 8v-6m3 3h6"/></svg>Vegan</li>
-        <li><svg viewBox="0 0 32 32"><path d="M12 14C1 2 12-4 16 12 22-6 30 3 20 14c13 12-4 14-4 14S-1 26 12 14Z M12 19v1m8-1v1m-5 3h2"/></svg>Cruelty-free</li>
-        <li><svg viewBox="0 0 32 32"><path d="M11 29q6-10 5-19m0 0Q9 4 3 14q5-3 13-4Q8 11 8 20q3-6 8-10 8 1 9 10-4-7-9-10 9-7 13 4-5-4-13-4 0-5 5-8M7 29h14"/></svg>Palm oil-free</li>
-        <li><svg viewBox="0 0 32 32"><path d="M2 19h5l5 3h7c3 0 3-4 0-4h-4l-5-3H2m0 10h5l7 4 8-2 8-8q-1-3-4-1l-5 4M18 15V9Q8 9 9 2q9 0 9 7 1-7 10-6-1 7-10 7"/></svg>Handmade in the UK</li>
-    </ul>
+    </div>
+    <div class="ml-announcement">
+        <p><?php echo esc_html(get_theme_mod('ml_notice', 'Small-batch botanical care, made in the UK / Vegan and palm oil-free')); ?></p>
+    </div>
     <section class="me-collections" id="me-collections" aria-labelledby="me-collection-title">
         <div class="me-heading">
             <h2 id="me-collection-title">Shop by collection</h2>

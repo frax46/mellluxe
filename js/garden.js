@@ -199,21 +199,6 @@
             document.querySelector('[data-ml-spotlight-description]').textContent = ritualDescriptions[i];
         }));
 
-        const gallery = document.querySelector('.garden-gallery');
-        if (gallery) {
-            const photos = [...gallery.children];
-            const controls = document.querySelector('.garden-controls');
-            let current = 0;
-            controls.querySelectorAll('button').forEach((btn, i) => btn.addEventListener('click', () => {
-                current = (current + photos.length + (i ? 1 : -1)) % photos.length;
-                photos.forEach((photo, j) => {
-                    photo.classList.toggle('current', current === j);
-                    photo.setAttribute('aria-hidden', String(current !== j));
-                });
-                controls.querySelector('span').textContent = String(current + 1).padStart(2, '0');
-                controls.querySelector('progress').value = current + 1;
-            }));
-        }
         const shelf = document.querySelector('.range');
         document.querySelectorAll('.shelf-controls button').forEach((btn, i) => {
             btn.addEventListener('click', () => {

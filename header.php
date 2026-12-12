@@ -15,9 +15,19 @@
 <a class="ml-skip-link" href="#primary"><?php esc_html_e('Skip to content', 'mellluxe'); ?></a>
 
 <div id="page" class="site ml-page">
+    <?php if (defined('MELLLUXE_JOURNEY')) : ?>
+    <ul class="me-values" aria-label="Our commitments">
+        <li><svg viewBox="0 0 32 32"><path d="M7 24C-2 6 19 10 27 3c2 18-7 25-18 21M4 29l16-16m-8 8v-6m3 3h6"/></svg>100% natural</li>
+        <li><svg viewBox="0 0 32 32"><path d="M12 14C1 2 12-4 16 12 22-6 30 3 20 14c13 12-4 14-4 14S-1 26 12 14Z M12 19v1m8-1v1m-5 3h2"/></svg>Cruelty-free</li>
+        <li><svg viewBox="0 0 32 32"><path d="M11 29q6-10 5-19m0 0Q9 4 3 14q5-3 13-4Q8 11 8 20q3-6 8-10 8 1 9 10-4-7-9-10 9-7 13 4-5-4-13-4 0-5 5-8M7 29h14"/></svg>Palm oil-free</li>
+        <li><svg viewBox="0 0 32 32"><path d="M2 19h5l5 3h7c3 0 3-4 0-4h-4l-5-3H2m0 10h5l7 4 8-2 8-8q-1-3-4-1l-5 4M18 15V9Q8 9 9 2q9 0 9 7 1-7 10-6-1 7-10 7"/></svg>Handmade in the UK</li>
+        <li><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><path d="M4 11h6l3 5-1 4 4 2 1 6M19 4l-4 5 3 4 4-2 6 1M18 18l3 3 5-6"/></svg>Proven sustainable sources</li>
+    </ul>
+    <?php else : ?>
     <div class="ml-announcement" role="status">
         <p><?php echo esc_html(get_theme_mod('ml_notice', 'Small-batch botanical care, made in the UK / Vegan and palm oil-free')); ?></p>
     </div>
+    <?php endif; ?>
 
     <header class="ml-header" id="masthead">
 

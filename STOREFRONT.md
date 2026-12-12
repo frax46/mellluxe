@@ -18,7 +18,7 @@ The repository contains a WordPress theme. Products, posts, orders, uploads, pag
 
 The six product names and image pairs are in mellluxe_lineup() in functions.php. The images/range folder contains web copies from images/Whole Sale. The product row and detail viewer use home-lineup.php. A matching simple product without a featured image can use its range photo. Setting a product image in WooCommerce takes priority.
 
-The homepage campaign is in page-home.php. The first slide uses images/garden.webp, an AI-generated campaign image based on the original Beard Oil packaging. The remaining chapters are in home-chapters.php. The storefront uses assets/css/garden.css and js/garden.js. Motion follows the device's reduced-motion preference. The previous Three.js scene and old stylesheets are inactive.
+The homepage campaign is in page-home.php. The first slide uses images/garden.webp, an AI-generated campaign image based on the original Beard Oil packaging. The remaining chapters are in home-chapters.php. The storefront uses assets/css/garden.css and js/garden.js. Motion follows the device's reduced-motion preference. The commitment strip comes from header.php. The homepage moves the Customizer announcement below the campaign. The scroll sequence uses assets/css/journey.css, js/journey.js and js/serum.js. Three.js r149 is bundled locally in js/vendor with its MIT licence. Reduced motion uses a manual gallery. When WebGL is unavailable the scroll sequence uses photographs.
 
 ## Release checks
 
