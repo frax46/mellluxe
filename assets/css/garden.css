@@ -280,9 +280,65 @@ ul.products .button {margin-top:auto;padding:12px 20px}
 .star-rating:before,.star-rating span:before {content:"★★★★★";position:absolute;inset:0;text-indent:0}
 .star-rating:before {opacity:.28}
 .star-rating span {display:block;position:absolute;inset:0;overflow:hidden;text-indent:-9999px}
-.stars a {font-size:0}
-.stars a:before {content:"☆";font-size:22px}
-.stars a.active:before,.stars a:has(~ a.active):before {content:"★"}
+/* Product feedback */
+#reviews {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(340px,1fr);align-items:start;gap:clamp(26px,4vw,80px);padding-block:16px 40px}
+#reviews .clear {display:none}
+#reviews .woocommerce-Reviews-title,#reviews .comment-reply-title {display:block;font:500 clamp(32px,2.8vw,46px)/1.08 var(--serif);letter-spacing:-.035em;margin:0 0 24px}
+#reviews .reviews-summary-container {display:grid;grid-template-columns:2fr 3fr;align-items:center;padding:28px 0;border-block:1px solid var(--line)}
+#reviews .overall-rating-box {text-align:center;padding-right:20px}
+#reviews h4 {font-size:24px;letter-spacing:-.025em;margin-bottom:16px}
+#reviews .overall-rating-value {font:500 52px/1 var(--serif);letter-spacing:-.04em}
+#reviews .star-rating {font-family:Arial,sans-serif;font-size:16px;width:max-content;letter-spacing:.05em;color:#a26a19;white-space:nowrap}
+#reviews .star-rating:before,#reviews .star-rating span:before {display:block;width:max-content;text-align:left}
+#reviews .star-rating:before {position:static}
+#review_form .comment-form-cookies-consent {display:flex;align-items:baseline;gap:10px}
+#reviews .overall-rating-box .star-rating {margin:8px auto;font-size:22px}
+#reviews :is(.total-reviews-count,.rating-bars,.woocommerce-review__published-date,.comment-notes,.comment-form-cookies-consent) {font-size:14px;color:#54604f}
+#reviews .rating-breakdown-box {padding-left:clamp(18px,2vw,40px);border-left:1px solid var(--line)}
+#reviews :is(.rating-bars,.commentlist,.children) {list-style:none;padding:0;margin:0}
+#reviews .rating-bars {display:grid;gap:5px}
+#reviews .rating-bars li {display:grid;grid-template-columns:4em 1fr minmax(2ch,auto);align-items:center;gap:12px}
+#reviews .count {text-align:right;font-variant-numeric:tabular-nums}
+#reviews .bar-container {height:7px;background:#e5e3d8;border-radius:8px}
+#reviews .bar {height:100%;background:#586849;border-radius:inherit}
+#reviews .comment_container {display:flex;align-items:flex-start;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
+#reviews .avatar {border-radius:50%;width:48px;height:48px}
+#reviews .comment-text {flex:1;min-width:0;overflow-wrap:anywhere}
+#reviews .comment-text .star-rating {float:right;margin:0 0 8px 12px}
+#reviews .comment-text p {margin:0}
+#reviews .description {clear:both;padding-top:10px}
+#reviews .children {padding-left:5%}
+#reviews .woocommerce-review__dash {margin-inline:5px;color:#939a88}
+#review_form_wrapper {padding:clamp(22px,2.6vw,48px);background:var(--linen);min-width:0}
+#reviews .comment-reply-title {margin-bottom:16px}
+#review_form form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#review_form form>* {grid-column:1/-1;min-width:0;margin:0}
+#review_form form :is(.comment-form-author,.comment-form-email) {grid-column:auto}
+#review_form label {font-size:14px;font-weight:600}
+#review_form :is(input[type=text],input[type=email],textarea,select) {display:block;margin-top:6px;width:100%;background:var(--paper);border:1px solid #b8bba9;border-radius:4px}
+#review_form textarea {height:140px;resize:vertical}
+#review_form .stars {margin:2px 0 0}
+#review_form .stars span {display:inline-flex}
+#review_form .stars a {font-size:0;display:grid;place-items:center;width:38px;height:40px;color:#737962}
+#review_form .stars a:before {content:"☆";font:28px/1 Arial,sans-serif}
+#review_form .stars span:not(:has(a:hover)) a:is(.active,:has(~ a.active)):before,
+#review_form .stars a:is(:hover,:has(~ a:hover)):before {content:"★";color:#945e12}
+#review_form .stars a:focus-visible {outline:2px solid var(--olive);outline-offset:1px}
+#review_form .submit {background:var(--olive);color:white;cursor:pointer;padding:14px 28px;border:none;font-weight:600}
+#review_form .submit:hover {background:var(--ink)}
+@media(max-width:1000px) {
+    #reviews {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:580px) {
+    #reviews .reviews-summary-container {grid-template-columns:1fr;gap:24px}
+    #reviews .overall-rating-box {padding:0}
+    #reviews .rating-breakdown-box {border:0;padding:0}
+    #reviews .comment_container {gap:12px}
+    #reviews .avatar {width:38px;height:38px}
+    #reviews .comment-text .star-rating {float:none;margin:0 0 6px}
+    #review_form form {grid-template-columns:minmax(0,1fr)}
+    #review_form .submit {width:100%}
+}
 
 /* Contact and privacy */
 .ml-footer {padding:var(--space) var(--gutter) 18px;background:#1b2b21}
