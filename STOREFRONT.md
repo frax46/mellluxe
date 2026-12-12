@@ -10,10 +10,13 @@ The repository contains a WordPress theme. Products, posts, orders, uploads, pag
 | Landing page headline and introduction | Pages → Edit → Mell Luxe page banner on About, Blog, Botanics, Gift Sets, FAQ, Shipping and Returns, and Terms and Privacy |
 | Editorial banner photography | Set a featured image on About, Blog, Botanics or Gift Sets. Clear it to restore the theme photograph. |
 | Page copy | Edit the page body. Theme sections and the twelve homepage chapters are additional template content. |
+| Six homepage product links | Appearance → Customize → Mell Luxe storefront. Enter the matching product slug for each photograph. A blank, missing or hidden listing gives visitors an enquiry link. |
 | Journal | Posts, excerpts and featured images |
 | Products, prices, images, stock and filters | Products and Products → Categories. The shop shows categories that contain products. Gift Sets and Botanics use the gift-card and botanics category slugs. |
 | Cart, checkout and customer dashboard | WooCommerce → Settings → Advanced, with the existing cart and checkout blocks and the My Account shortcode |
 | Member login, registration and password reset | Ultimate Member forms and their existing page shortcodes |
+
+The six product names and image pairs are in mellluxe_lineup() in functions.php. The images/range folder contains web copies from images/Whole Sale. The grid and photo viewer use home-lineup.php, assets/css/lineup.css and js/lineup.js.
 
 The chapter templates are in home-chapters.php. The 3D scene uses js/serum.js and falls back to product photography for reduced motion or unavailable WebGL. The site-wide styles and scroll effects are in assets/css/studio.css and js/studio.js.
 

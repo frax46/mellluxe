@@ -3,8 +3,7 @@ defined('ABSPATH') || exit;
 get_header();
 ?>
 <main id="primary" class="site-main ml-shop-page">
-    <header class="ml-page-hero ml-page-hero--image">
-        <img src="<?php echo esc_url(get_template_directory_uri() . '/images/generated/mellluxe-2026/mellluxe-hero-branded.webp'); ?>" alt="">
+    <header class="ml-page-hero">
         <div class="ml-container ml-page-hero__content">
             <span class="ml-kicker"><?php echo is_product_category() ? esc_html__('Collection', 'mellluxe') : esc_html__('Mell Luxe shop', 'mellluxe'); ?></span>
             <h1><?php woocommerce_page_title(); ?></h1>

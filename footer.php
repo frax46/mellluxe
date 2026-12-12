@@ -1,5 +1,5 @@
     <footer class="ml-footer site-footer">
-        <section class="ml-footer__contact" aria-labelledby="ml-contact-title">
+        <section id="enquiries" class="ml-footer__contact" aria-labelledby="ml-contact-title">
             <div class="ml-footer__contact-copy">
                 <span class="ml-kicker">Get in touch</span>
                 <h2 id="ml-contact-title">Personal guidance, from Mell Luxe.</h2>
@@ -37,6 +37,14 @@
                     <img src="<?php echo esc_url(get_template_directory_uri() . '/images/System Images/new-logo.png'); ?>" alt="Mell Luxe" width="800" height="800">
                 </a>
                 <p>Small-batch skincare made for slower, richer everyday rituals.</p>
+                <p>Luxury vegan beauty products, handcrafted with love and sustainable practices.</p>
+                <nav class="range-social" aria-label="Find Mell Luxe">
+                    <a href="https://www.instagram.com/mell_luxe/">Instagram</a>
+                    <a href="https://facebook.com/61563792317066">Facebook</a>
+                    <a href="https://www.tiktok.com/@mell.luxe">TikTok</a>
+                    <a href="https://www.ebay.co.uk/sch/i.html?_ssn=mell_luxe">eBay</a>
+                    <a href="https://mellluxe.etsy.com/">Etsy</a>
+                </nav>
             </div>
 
             <nav class="ml-footer__links" aria-label="Shop links">

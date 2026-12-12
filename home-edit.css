@@ -16,16 +16,6 @@ body:has(.me-home) .ml-announcement { background:#301c38; color:#fff9f2 }
 .me-home a { color:inherit; text-decoration:none }
 .me-home a:focus-visible { outline:3px solid #ae7738; outline-offset:5px }
 #primary .me-home img { display:block; width:100%; height:100%; object-fit:cover }
-.me-home .me-hero {
-    display:flex; align-items:center; position:relative; isolation:isolate;
-    min-height:clamp(525px,45vw,820px); padding:64px var(--edge);
-    background:#eee5d9; text-align:left;
-}
-#primary .me-hero img { position:absolute; inset:0; z-index:-2; object-position:50% 52% }
-.me-hero::before {
-    content:""; position:absolute; inset:0; z-index:-1;
-    background:linear-gradient(90deg,#f6efe5 0%,rgba(246,239,229,.95) 22%,rgba(246,239,229,.88) 39%,transparent 53%);
-}
 .me-home .me-label {
     display:flex; align-items:center; gap:14px; color:#725431;
     font:600 11px/1.5 "DM Sans",Arial,sans-serif; text-transform:uppercase; letter-spacing:.19em;
@@ -106,76 +96,6 @@ body:has(.me-home) .ml-announcement { background:#301c38; color:#fff9f2 }
 /* The still photograph remains the default until the scene has rendered. */
 .me-studio, .me-scroll { display:none }
 .me-collections { scroll-margin-top:88px }
-.me-stage.is-lit {
-    --run:min(80svh, 790px);
-
-    background:#150c20;
-}
-.me-stage.is-lit::after {
-    content:''; display:block; height:var(--run);
-}
-#primary .is-lit .me-hero {
-    position:sticky; top:var(--bar, 76px); overflow:hidden;
-    min-height:max(560px,calc(100svh - var(--bar, 76px) - 30px));
-    padding-block:90px; color:#fff9ef;
-    background:radial-gradient(ellipse at 73% 46%,#95677c 0%,#5a375a 21%,#301b3d 43%,#170e24 72%,#100a19 100%);
-}
-#primary .is-lit .me-hero > img, .is-lit .me-hero::before { display:none }
-.is-lit .me-studio { display:block; position:absolute; inset:0 0 0 45%; pointer-events:none }
 .me-studio canvas { width:100%; height:100%; display:block }
-.me-studio::before {
-    content:""; position:absolute; inset:86% 19% 2%; z-index:-1;
-    background:radial-gradient(ellipse,#10051899,transparent 68%);
-}
-.is-lit .me-copy { position:relative; z-index:1 }
-.is-lit .me-label, .is-lit em { color:#efcd99 }
-.is-lit .me-label::before { background:currentColor }
-.is-lit .me-copy p { color:#ede3ed }
-.is-lit .me-button { background:#f2d29f; color:#211229 }
-.is-lit .me-button:hover { background:#ffebc8 }
-.is-lit .me-link:hover { color:#f2d29f }
-.is-lit .me-scroll {
-    position:absolute; bottom:6%; left:var(--edge); display:flex; align-items:center;
-    gap:13px; text-transform:uppercase; letter-spacing:.18em; font-size:10px; font-weight:600;
-    color:#ead5bd;
-}
-.me-scroll svg { transition:transform .25s }
-.me-scroll:hover svg { transform:translateY(5px) }
-@media(max-width:760px) {
-    .me-stage.is-lit { --run:48svh }
-    #primary .is-lit .me-hero {
-        padding:0 0 32px; min-height:0;
-        background:radial-gradient(ellipse 80% 48% at 50% 24%,#94647c,#492a50 55%,#170e24 100%);
-    }
-    .is-lit .me-studio { position:relative; inset:auto; height:clamp(300px,46svh,116vw) }
-    .is-lit .me-copy { padding-top:8px }
-    .is-lit .me-scroll { display:none }
-}
-@media(max-height:670px) {
-    .me-stage.is-lit { --run:26svh }
-    #primary .is-lit .me-hero { top:0 }
-    .is-lit .me-scroll { display:none }
-}
 .me-pause, .me-pause path:last-child, .me-pause.paused path:first-child { display:none }
 .me-pause.paused path:last-child { display:block }
-.is-lit .me-pause {
-    display:grid; place-items:center; position:absolute; bottom:5%; right:4%;
-    background:#1e112947; color:#fff6e4; border:1px solid #ffedce77; border-radius:50%;
-    cursor:pointer; width:42px; height:42px; padding:0;
-}
-.is-lit .me-pause:hover { background:#654264 }
-@media(min-width:761px) and (max-aspect-ratio:1/1) {
-    #primary .is-lit .me-hero {
-        flex-direction:column; justify-content:center; padding:0 0 90px; text-align:center;
-        background:radial-gradient(ellipse 75% 47% at 50% 30%,#94647c,#492a50 55%,#170e24 100%);
-    }
-    .is-lit .me-studio { position:relative; inset:auto; width:100%; height:54svh }
-    .is-lit .me-copy { margin-top:2svh }
-    .is-lit .me-label, .is-lit .me-actions { justify-content:center }
-    #primary .is-lit .me-copy p { margin:auto; max-width:42ch }
-    .is-lit .me-scroll { bottom:3% }
-    .is-lit .me-pause { bottom:3% }
-}
-@media(max-width:760px) {
-    .is-lit .me-pause { top:12px; right:12px; bottom:auto; width:38px; height:38px }
-}

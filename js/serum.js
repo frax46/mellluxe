@@ -58,7 +58,7 @@
         const standard = opts => new T.MeshStandardMaterial(opts);
         const gold = standard({color:0xe6b365,metalness:.94,roughness:.22});
         const glass = new T.MeshPhysicalMaterial({
-            color:0x321539,metalness:.38,roughness:.17,clearcoat:1,clearcoatRoughness:.09
+            color:0xeab521,metalness:.44,roughness:.17,clearcoat:1,clearcoatRoughness:.09
         });
         const rubber = standard({color:0xfffaef,roughness:.48});
         const tube = standard({color:0xffefcd,transparent:true,opacity:.57,roughness:.12,metalness:.58});
@@ -83,16 +83,16 @@
         for (const y of [.66,.78,.9]) ring(product,glass,.337,.022,y);
         ring(product,gold,.776,.012,-2);
         const print = texture(2048, 768, ctx => {
-            ctx.fillStyle = '#22112e';
+            ctx.fillStyle = '#111329';
             ctx.fillRect(0,0,2048,768);
             ctx.drawImage(logo,739,-20,570,570);
             ctx.fillStyle = '#f9da9b';
             ctx.textAlign = 'center';
-            ctx.font = '43px Georgia';
-            ctx.fillText('BOTANICAL  OIL',1024,551);
+            ctx.font = '56px Georgia';
+            ctx.fillText('BEARD OIL',1024,551);
             ctx.fillRect(967,598,114,2);
             ctx.font = '27px Arial';
-            ctx.fillText('M E L L   L U X E',1024,675);
+            ctx.fillText('ARGAN + JOJOBA + HEMP',1024,675);
         });
         print.anisotropy = Math.min(8,renderer.capabilities.getMaxAnisotropy());
         const label = mesh(product,new T.CylinderGeometry(.793,.793,1.87,96,1,true),
@@ -100,11 +100,12 @@
         label.position.y = -.87;
         label.rotation.y = Math.PI;
         for (const y of [-1.81,-1.766,.026,.07]) ring(product,gold,.794,.007,y);
-        turn(lid,gold,[[0,.55],[.47,.55],[.495,.57],[.495,1.29],[.48,1.32],[0,1.32]]);
+        const bamboo = standard({color:0xe1ad73,roughness:.69});
+        turn(lid,bamboo,[[0,.55],[.47,.55],[.495,.57],[.495,1.29],[.48,1.32],[0,1.32]]);
         ring(lid,gold,.49,.015,.62);
         ring(lid,gold,.49,.012,1.26);
         // Machined fluting catches the strip lights as the collar unscrews.
-        const ridges = new T.InstancedMesh(new T.CylinderGeometry(.009,.009,.59,5),gold,112);
+        const ridges = new T.InstancedMesh(new T.CylinderGeometry(.009,.009,.59,5),bamboo,112);
         for (let i=0; i<112; i++) {
             const a = tau*i/112;
             ridges.setMatrixAt(i,new T.Matrix4().makeTranslation(.495*Math.cos(a),.94,.495*Math.sin(a)));
@@ -169,8 +170,6 @@
             obj.scale.setScalar(s);
             petals.push({obj,x,y,z,tilt:a});
         }
-        const halo = mesh(scene,new T.TorusGeometry(2.06,.009,8,160),gold);
-        halo.position.z = -1.65;
         const pearls = [];
         for(let i=0;i<15;i++) {
             const pearl = mesh(scene,bead,oil);
@@ -201,7 +200,6 @@
             lid.rotation.y = -tau*Math.min(1,p*2.3);
             drop.scale.setScalar(gsap.utils.clamp(0,1,(p-.7)*7));
             drop.position.y = -.78-.47*Math.pow(Math.max(0,(p-.86)/.14),2);
-            halo.rotation.set(.38+.24*p,.28+.69*p,-.32);
             petals.forEach(({obj,x,y,z,tilt},i) => {
                 const angle = i===0 ? -.30*p : .54*p*(i%2 ? -1:1);
                 obj.position.set(x*Math.cos(angle)-y*Math.sin(angle)+.07*Math.sin(t+i)+cursorX*.12,
@@ -228,7 +226,7 @@
             const {clientWidth:w,clientHeight:h} = studio;
             if (!w || !h) return;
             camera.aspect=w/h;
-            camera.position.z=Math.max(10.1,9.9/camera.aspect);
+            camera.position.z=Math.max(9.6,7.5/camera.aspect);
             camera.updateProjectionMatrix();
             renderer.setSize(w,h,false);
             if (paused) draw(performance.now());
@@ -241,9 +239,9 @@
             resize();
             draw(performance.now());
             trigger=ScrollTrigger.create({
-                trigger:stage,
-                start:()=>'top '+getComputedStyle(hero).top,
-                end:()=>'+='+(stage.offsetHeight-hero.offsetHeight),
+                trigger:studio,
+                start:() => 'top ' + Math.min(innerHeight*.39, studio.getBoundingClientRect().top + scrollY - 10),
+                end:() => 'center ' + Math.min(innerHeight*.16, studio.clientHeight*.34),
                 onUpdate:self=>{target=self.progress;}
             });
             target=progress=trigger.progress;
@@ -263,7 +261,7 @@
         new IntersectionObserver(([entry])=>{
             visible=entry.isIntersecting;
             if (visible) resume();
-        }).observe(stage);
+        }).observe(studio);
         hero.addEventListener('pointermove',event=>{
             if(event.pointerType!=='mouse') return;
             const bounds=hero.getBoundingClientRect();

@@ -512,7 +512,17 @@ function mellluxe_customize_register($wp_customize) {
         'type' => 'email',
     ));
 
-    $labels = array('ml_eyebrow' => 'Hero caption', 'ml_title' => 'Hero headline', 'ml_italic' => 'Hero headline, second line', 'ml_intro' => 'Hero introduction', 'ml_notice' => 'Announcement bar');
+    foreach (mellluxe_lineup() as list($name, $photo, $detail, $slug)) {
+        $key = 'ml_range_' . $photo;
+        $wp_customize->add_setting($key, array('default' => $slug, 'sanitize_callback' => 'sanitize_title'));
+        $wp_customize->add_control($key, array(
+            'section' => 'ml_storefront',
+            'label' => $name . ' product slug',
+            'description' => 'Use the matching WooCommerce slug. Clear for enquiries only.',
+            'priority' => 30,
+        ));
+    }
+    $labels = array('ml_eyebrow' => 'Hero caption', 'ml_title' => 'Hero headline', 'ml_italic' => 'Hero headline, second part', 'ml_intro' => 'Hero introduction', 'ml_notice' => 'Announcement bar');
     $wp_customize->add_section('ml_storefront', array('title' => __('Mell Luxe storefront', 'mellluxe')));
     foreach (array(
         'ml_eyebrow' => 'Handcrafted in Norfolk',
@@ -1294,3 +1304,19 @@ add_action('save_post_page', static function ($post_id) {
         }
     }
 });
+
+add_action('wp_enqueue_scripts', static function () {
+    wp_enqueue_style('ml-lineup', get_template_directory_uri() . '/assets/css/lineup.css', array(), filemtime(get_template_directory() . '/assets/css/lineup.css'));
+}, 120);
+
+/** Name, display photograph, detail photograph and default WooCommerce slug. */
+function mellluxe_lineup() {
+    return array(
+        array('Anti-Ageing Lip Polish', 'lip', 'pink', 'anti-aging-lip-polish'),
+        array('Beard Oil', 'oil', 'beard', 'beard-oil'),
+        array('Muscle Soak Luxury Bath Salts', 'blue', 'salt', 'muscle-soak-luxury-bath-salts'),
+        array('Brow, Lash & Nail Beauty Serum', 'serum', 'flower', 'brow-lash-nail-beauty-serum'),
+        array('Hand & Body Regen Polish', 'polish', 'gold', 'hand-body-regen-polish'),
+        array('Superfood Facial Cleansing Dough', 'dough', 'green', 'superfood-facial-cleansing-dough'),
+    );
+}

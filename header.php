@@ -23,7 +23,7 @@
         <span class="mx-progress" aria-hidden="true"></span>
         <div class="ml-header__inner">
             <button class="ml-icon-button ml-menu-toggle" type="button" aria-controls="ml-mobile-nav" aria-expanded="false" aria-label="<?php esc_attr_e('Open menu', 'mellluxe'); ?>">
-                <i data-lucide="menu" aria-hidden="true"></i>
+                <i data-lucide="menu" aria-hidden="true"></i> Menu
             </button>
 
             <a class="ml-brand" href="<?php echo esc_url(home_url('/')); ?>" rel="home" aria-label="<?php esc_attr_e('Mell Luxe home', 'mellluxe'); ?>">
@@ -92,7 +92,7 @@
                 <i data-lucide="x" aria-hidden="true"></i>
             </button>
         </div>
-        <nav aria-label="<?php esc_attr_e('Mobile navigation', 'mellluxe'); ?>">
+        <nav aria-label="<?php esc_attr_e('Main navigation', 'mellluxe'); ?>">
             <a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
             <div class="ml-mobile-shop">
                 <button class="ml-mobile-shop__toggle" type="button" aria-expanded="false" aria-controls="ml-mobile-shop-menu">

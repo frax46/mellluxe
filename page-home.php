@@ -32,10 +32,6 @@ $arrow = '<svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="cu
 <div class="me-home">
     <div class="me-stage">
     <section class="me-hero" aria-labelledby="me-title">
-        <img fetchpriority="high" src="<?php echo esc_url($photos . 'mellluxe-hero-campaign.webp'); ?>" alt="Mell Luxe cream and botanical oil with fresh violets and raspberries">
-        <div class="me-studio" aria-hidden="true">
-            <canvas data-logo="<?php echo esc_url($edit_uri . '/images/System Images/new-logo.png'); ?>"></canvas>
-        </div>
         <div class="me-copy">
             <span class="me-label"><?php echo esc_html(get_theme_mod('ml_eyebrow', 'Handcrafted in Norfolk')); ?></span>
             <h1 id="me-title"><?php echo esc_html(get_theme_mod('ml_title', 'Botanical care.')); ?><br><em><?php echo esc_html(get_theme_mod('ml_italic', 'Everyday luxury.')); ?></em></h1>
@@ -45,12 +41,7 @@ $arrow = '<svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="cu
                 <a class="me-link" href="<?php echo esc_url($gifts); ?>">Explore gifts</a>
             </div>
         </div>
-        <button class="me-pause" type="button" aria-label="Pause animation">
-            <svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true">
-                <path d="M5 4h3v12H5zm7 0h3v12h-3z"/>
-                <path d="M5 3l12 7-12 7z"/>
-            </svg>
-        </button>
+        <?php get_template_part('home-lineup'); ?>
         <a class="me-scroll" href="#me-collections">
             <svg width="18" height="27" viewBox="0 0 18 27" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 1v24m-7-8 7 8 7-8"/></svg>
             Explore collections
