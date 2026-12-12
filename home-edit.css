@@ -1,0 +1,104 @@
+/* Shared by the classic storefront and the newer local theme. */
+body:has(.me-home) { margin:0; padding-top:0; scroll-snap-type:none }
+body:has(.me-home) .site-header { position:sticky }
+body:has(.me-home) .ml-announcement { background:#301c38; color:#fff9f2 }
+#primary.me-home {
+    --plum:#321b38;
+    --paper:#fcfaf6;
+    --edge:max(6vw, (100vw - 1500px)/2);
+    --serif:"EB Garamond",Georgia,serif;
+    display:block; margin:0; padding:0; max-width:none;
+    background:var(--paper); color:var(--plum);
+    font:400 16px/1.55 "DM Sans",Arial,sans-serif;
+}
+.me-home * { box-sizing:border-box }
+.me-home :is(h1,h2,p,ul) { margin:0; padding:0; color:inherit; text-align:inherit }
+.me-home a { color:inherit; text-decoration:none }
+.me-home a:focus-visible { outline:3px solid #ae7738; outline-offset:5px }
+#primary.me-home img { display:block; width:100%; height:100%; object-fit:cover }
+ .me-home .me-hero {
+    display:flex; align-items:center; position:relative; isolation:isolate;
+    min-height:clamp(525px,45vw,820px); padding:64px var(--edge);
+    background:#eee5d9; text-align:left;
+}
+#primary .me-hero img { position:absolute; inset:0; z-index:-2; object-position:50% 52% }
+.me-hero::before {
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:linear-gradient(90deg,#f6efe5 0%,rgba(246,239,229,.95) 22%,rgba(246,239,229,.88) 39%,transparent 53%);
+}
+.me-home .me-label {
+    display:flex; align-items:center; gap:14px; color:#725431;
+    font:600 11px/1.5 "DM Sans",Arial,sans-serif; text-transform:uppercase; letter-spacing:.19em;
+}
+.me-label::before { content:""; width:37px; height:1px; background:#ad854e }
+.me-home #me-title, .me-home h2 {
+    font:400 clamp(50px,6.25vw,116px)/.97 var(--serif); letter-spacing:-.045em;
+    text-transform:none; margin:24px 0;
+}
+.me-home em { font-family:inherit; font-style:italic; color:#69416b }
+.me-home p { max-width:36ch; font:inherit; font-size:clamp(16px,1.25vw,20px); color:#4c4048 }
+.me-actions,.me-home .me-button,.me-home .me-link,.me-heading,.me-grid span {
+    display:flex; align-items:center; gap:16px;
+}
+.me-actions { margin-top:32px; gap:30px }
+.me-home .me-button,.me-home .me-link { width:fit-content; font-size:15px; font-weight:600; transition:background .2s,color .2s }
+.me-home .me-button { background:var(--plum); color:white; padding:16px 26px; border-radius:3px }
+.me-home .me-button:hover { background:#604065 }
+.me-home .me-link { border-bottom:1px solid; padding:4px 0 }
+.me-home .me-link:hover { color:#855c31 }
+.me-home .me-values {
+    list-style:none; display:grid; grid-template-columns:repeat(4,1fr); padding:28px var(--edge);
+    border-bottom:1px solid #ded5ca; background:#f6f0e9;
+}
+.me-values li { display:flex; align-items:center; justify-content:center; gap:13px; font-size:16px; font-weight:500 }
+.me-values li+li { border-left:1px solid #d9cdbf }
+.me-values svg { width:32px; height:32px; fill:none; stroke:#866336; stroke-width:1.35; stroke-linecap:round; stroke-linejoin:round }
+.me-collections { padding:clamp(50px,6vw,108px) var(--edge) }
+.me-heading,.me-grid span { justify-content:space-between }
+#primary.me-home h2 { font-size:clamp(38px,4.3vw,78px); margin:0 }
+.me-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2vw; margin-top:34px }
+.me-grid a { position:relative; overflow:hidden; aspect-ratio:1.05; background:var(--plum) }
+.me-grid img { transition:transform .6s }
+.me-grid a:first-child img { object-position:84% center }
+.me-grid a:last-child img { object-position:8% center }
+.me-grid span {
+    position:absolute; inset:auto 0 0; padding:25% 7% 7%; color:white;
+    font:400 clamp(30px,3vw,54px)/1 var(--serif); background:linear-gradient(transparent,#150c1bde);
+}
+@media(prefers-reduced-motion:no-preference) {
+    .me-grid a:hover img { transform:scale(1.045) }
+}
+.me-story { display:grid; grid-template-columns:1fr 1fr; align-items:center; background:#f2ede6 }
+#primary .me-story img { max-height:clamp(480px,40vw,760px); object-position:center 60% }
+.me-story div { padding:56px 6vw }
+#primary .me-story h2,#primary .me-story p { margin:24px 0 }
+@media(max-width:1000px) {
+    .me-values li { font-size:14px; gap:8px }
+    .me-actions { gap:18px }
+    .me-home .me-button { padding:14px 18px }
+    #primary .me-copy p { max-width:40vw }
+    #primary .me-hero img { object-position:55% center }
+}
+@media(max-width:760px) {
+     .me-home .me-hero { display:block; padding:0 0 35px; background:#f6efe5; min-height:0; text-align:center }
+    #primary .me-hero img { position:static; height:clamp(275px,78vw,420px); object-position:95% 55% }
+    .me-hero::before { display:none }
+    .me-copy { padding:28px 16px 0 }
+    .me-copy .me-label,.me-actions { justify-content:center }
+    .me-home #me-title { font-size:clamp(41px,12vw,68px); margin:16px 0 }
+    #primary .me-copy p { max-width:38ch; margin:auto; font-size:15px }
+    .me-actions { margin-top:21px }
+    .me-home .me-button,.me-home .me-link { font-size:14px; gap:9px }
+    .me-home .me-values { grid-template-columns:1fr 1fr; padding:22px 0; row-gap:20px; background:#fffaf4 }
+    .me-values li { font-size:clamp(11px,3.35vw,15px) }
+    .me-values li:nth-child(odd) { border:0 }
+    .me-values svg { width:25px; height:25px }
+    .me-grid,.me-story { grid-template-columns:1fr; gap:16px }
+    .me-grid a { aspect-ratio:1.4 }
+    .me-grid { margin-top:22px }
+    .me-heading { flex-wrap:wrap }
+    #primary .me-heading h2 { font-size:clamp(28px,7.6vw,42px) }
+    .me-heading svg { display:none }
+    #primary .me-story img { height:280px }
+    .me-story div { padding:24px 6vw 46px }
+}
