@@ -1,0 +1,432 @@
+
+/* ==========================================================================
+   Mell Luxe 2026 — Journey homepage chapters
+   Completely new visual presentation: chapter labels, cream/aubergine rhythm,
+   stronger gold CTAs, progress feel. Appended to mellluxe-2026.css.
+   ========================================================================== */
+
+.ml-home--journey {
+    --ml-chapter-pad: clamp(72px, 10vw, 128px);
+}
+
+.ml-chapter {
+    position: relative;
+    scroll-margin-top: calc(var(--ml-header-height) + 12px);
+}
+
+.ml-chapter-label {
+    position: absolute;
+    top: 28px;
+    left: var(--ml-gutter);
+    z-index: 4;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(28, 24, 32, 0.55);
+    font-family: var(--ml-sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.ml-chapter-label span {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    letter-spacing: 0;
+}
+
+.ml-chapter--aubergine .ml-chapter-label,
+.ml-chapter-label--on-media,
+#hero .ml-chapter-label,
+#ritual .ml-chapter-label,
+#ingredients .ml-chapter-label {
+    color: rgba(248, 244, 236, 0.72);
+}
+
+.ml-chapter--cream {
+    background: var(--ml-cream);
+    color: var(--ml-charcoal);
+}
+
+.ml-chapter--pearl {
+    background: linear-gradient(180deg, #fbf8f2 0%, var(--ml-cream) 100%);
+}
+
+.ml-chapter--aubergine {
+    background: var(--ml-aubergine);
+    color: var(--ml-cream);
+}
+
+.ml-chapter--aubergine .ml-kicker,
+.ml-section-heading--light .ml-kicker {
+    color: var(--ml-soft-gold);
+}
+
+.ml-chapter--aubergine h2,
+.ml-section-heading--light h2 {
+    color: var(--ml-cream);
+}
+
+/* Stronger gold CTAs */
+body.ml-site .ml-home--journey .ml-button--gold {
+    background: linear-gradient(135deg, #e8c57a 0%, var(--ml-gold) 45%, #c9963f 100%);
+    color: var(--ml-plum);
+    border: 1px solid rgba(255, 236, 190, 0.55);
+    box-shadow:
+        0 10px 28px rgba(18, 9, 31, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+body.ml-site .ml-home--journey .ml-button--gold:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+}
+
+body.ml-site .ml-home--journey .ml-button--ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px 22px;
+    border: 1px solid rgba(248, 244, 236, 0.45);
+    background: transparent;
+    color: var(--ml-cream);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+#hero.ml-campaign {
+    min-height: 100svh;
+}
+
+#hero .ml-campaign__content {
+    position: relative;
+    z-index: 3;
+}
+
+/* Pillars */
+.ml-pillars {
+    padding-block: var(--ml-chapter-pad);
+}
+
+.ml-pillars__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    margin-top: 48px;
+}
+
+.ml-pillar-card {
+    position: relative;
+    padding: 36px 32px 40px;
+    border: 1px solid rgba(248, 244, 236, 0.16);
+    background:
+        linear-gradient(160deg, rgba(248, 244, 236, 0.06), transparent 55%),
+        rgba(18, 9, 31, 0.35);
+    border-radius: 4px;
+}
+
+.ml-pillar-card__index {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--ml-gold);
+    font-family: var(--ml-serif);
+    font-size: 28px;
+    line-height: 1;
+}
+
+.ml-pillar-card h3 {
+    margin: 0 0 16px;
+    font-family: var(--ml-serif);
+    font-size: clamp(28px, 3.2vw, 40px);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ml-cream);
+}
+
+.ml-pillar-card p {
+    margin: 0;
+    color: rgba(248, 244, 236, 0.78);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* What We Create */
+.ml-create-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin: 48px 0 72px;
+}
+
+.ml-create-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--ml-line);
+    background: var(--ml-white);
+    border-radius: 4px;
+}
+
+.ml-create-card__media {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background: var(--ml-aubergine);
+}
+
+.ml-create-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.04);
+}
+
+.ml-create-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 12px;
+    padding: 28px 24px 26px;
+}
+
+.ml-create-card__index {
+    color: var(--ml-violet);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.ml-create-card h3 {
+    margin: 0;
+    font-family: var(--ml-serif);
+    font-size: 30px;
+    font-weight: 400;
+    line-height: 1.15;
+}
+
+.ml-create-card p {
+    margin: 0 0 8px;
+    color: rgba(28, 24, 32, 0.78);
+    flex: 1;
+}
+
+.ml-create-card .ml-text-link {
+    margin-top: auto;
+}
+
+.ml-category-list--chapter {
+    margin-top: 24px;
+    padding-top: 40px;
+    border-top: 1px solid var(--ml-line);
+}
+
+.ml-category-list--chapter > .ml-kicker {
+    display: block;
+    margin-bottom: 20px;
+}
+
+/* Ritual opener */
+.ml-ritual-opener {
+    padding-block: clamp(96px, 14vw, 160px);
+    text-align: center;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(217, 174, 99, 0.18), transparent 55%),
+        var(--ml-aubergine);
+}
+
+.ml-ritual-opener__inner {
+    max-width: 920px;
+    margin-inline: auto;
+}
+
+.ml-ritual-opener h2 {
+    margin: 0 0 32px;
+    font-family: var(--ml-serif);
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 400;
+    line-height: 1.18;
+    color: var(--ml-cream);
+}
+
+/* Trust stats inside values */
+.ml-trust-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 40px 0 56px;
+}
+
+.ml-trust-stat {
+    display: grid;
+    gap: 6px;
+    padding: 28px 22px;
+    border: 1px solid var(--ml-line);
+    background: var(--ml-white);
+    text-align: center;
+    border-radius: 4px;
+}
+
+.ml-trust-stat strong {
+    font-family: var(--ml-serif);
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 400;
+    color: var(--ml-aubergine);
+    line-height: 1;
+}
+
+.ml-trust-stat span {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(28, 24, 32, 0.72);
+}
+
+/* Testimonials on aubergine chapter */
+#testimonials.ml-chapter--aubergine .ml-testimonials__grid figure {
+    background: rgba(248, 244, 236, 0.05);
+    border-color: rgba(248, 244, 236, 0.16);
+    color: var(--ml-cream);
+}
+
+#testimonials.ml-chapter--aubergine blockquote {
+    color: rgba(248, 244, 236, 0.88);
+}
+
+#testimonials.ml-chapter--aubergine figcaption span {
+    color: rgba(248, 244, 236, 0.55);
+}
+
+/* Discover closing band */
+.ml-discover {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(110px, 16vw, 180px);
+    isolation: isolate;
+}
+
+.ml-discover__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.ml-discover__bg img {
+    width: 100%;
+    height: 120%;
+    object-fit: cover;
+    opacity: 0.28;
+    filter: saturate(0.85);
+}
+
+.ml-discover__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+    text-align: center;
+}
+
+.ml-discover h2 {
+    margin: 0 0 18px;
+    font-family: var(--ml-serif);
+    font-size: clamp(42px, 7vw, 72px);
+    font-weight: 400;
+    line-height: 1.05;
+    color: var(--ml-cream);
+}
+
+.ml-discover p {
+    margin: 0 auto 32px;
+    max-width: 540px;
+    color: rgba(248, 244, 236, 0.8);
+    font-size: 17px;
+}
+
+.ml-discover__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 18px;
+}
+
+/* Progress rail feel on desktop */
+@media (min-width: 1100px) {
+    .ml-home--journey::before {
+        content: "";
+        position: fixed;
+        top: 20%;
+        bottom: 20%;
+        left: 18px;
+        z-index: 20;
+        width: 1px;
+        background: linear-gradient(180deg, transparent, rgba(217, 174, 99, 0.55), transparent);
+        pointer-events: none;
+        opacity: 0.55;
+    }
+}
+
+/* Spotlight journey: keep sticky scrub on desktop; simplify height on mobile via JS (no pin) */
+@media (max-width: 767px) {
+    .ml-spotlight {
+        height: auto;
+    }
+
+    .ml-spotlight__stage {
+        position: relative;
+        top: auto;
+        height: auto;
+        min-height: 100svh;
+    }
+
+    .ml-pillars__grid,
+    .ml-create-grid,
+    .ml-trust-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .ml-chapter-label {
+        top: 18px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .ml-create-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ml-pillars__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.ml-site .ml-home--journey .ml-button--gold:hover {
+        transform: none;
+    }
+
+    .ml-spotlight {
+        height: auto;
+    }
+
+    .ml-spotlight__stage {
+        position: relative;
+        height: auto;
+        min-height: 100svh;
+    }
+}

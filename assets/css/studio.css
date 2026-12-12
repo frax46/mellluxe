@@ -1,0 +1,178 @@
+/* Shared storefront palette, editorial photography and WooCommerce controls. */
+body.ml-site {
+    --ml-cream:#fbf8f3;
+    --ml-white:#fffdf9;
+    --ml-aubergine:#27152f;
+    --ml-plum:#170d21;
+    --ml-charcoal:#2f2035;
+    --ml-gold:#ebc78e;
+    --ml-gutter:clamp(20px,5.3vw,96px);
+    --ml-line:#36223f26;
+    --studio-glow:radial-gradient(ellipse at 77% 12%,#704963,#341d41 44%,#190e25 86%);
+}
+body.ml-site .ml-announcement { color:#fff3dc; background:#301c38; letter-spacing:.09em }
+body.ml-site .ml-header {
+    background:rgb(22 13 34 / 94%); backdrop-filter:blur(20px);
+    transition:box-shadow .28s;
+}
+.ml-header.mx-scrolled { box-shadow:0 6px 34px #1b0d2526 }
+.mx-progress {
+    pointer-events:none; position:absolute; bottom:-1px; left:0; height:2px; width:100%;
+    transform-origin:left; transform:scaleX(var(--read,0)); background:linear-gradient(90deg,#b477aa,#ffddaa);
+}
+.ml-nav>a,.ml-nav-shop__toggle { position:relative }
+.ml-nav>a::after,.ml-nav-shop__toggle::after {
+    content:""; position:absolute; bottom:-5px; left:0; right:0; height:1px;
+    background:var(--ml-gold); transform:scaleX(0); transform-origin:left; transition:transform .28s;
+}
+.ml-nav>a:is(:hover,[aria-current])::after,.ml-nav-shop__toggle:is(:hover,[aria-expanded=true])::after { transform:scaleX(1) }
+body.ml-site :focus-visible { outline:3px solid #bd8558; outline-offset:4px }
+body.ml-site .ml-page-hero {
+    position:relative; overflow:hidden; isolation:isolate; align-items:center; min-height:0;
+    padding-block:clamp(46px,6vw,100px); background:var(--studio-glow); color:#fff9f0;
+}
+.ml-page-hero:not(.ml-page-hero--image)::before {
+    content:""; position:absolute; inset:-15% 3% -15% auto; width:32%;
+    background:url("../../images/generated/journey/atelier-violets.webp") no-repeat center/contain;
+    opacity:.47; transform:rotate(-18deg);
+}
+body.ml-site .ml-page-hero--image { min-height:clamp(370px,34vw,590px) }
+body.ml-site .ml-page-hero--image>img {
+    inset:0 0 0 auto; width:63%; height:100%; object-fit:cover; object-position:60% 54%;
+}
+body.ml-site .ml-page-hero--image::after {
+    background:linear-gradient(90deg,#170d21 0%,#281631 37%,#27152fd9 45%,#25152b36 70%,transparent);
+}
+body.ml-site .ml-about-page .ml-page-hero img { object-position:50% 69% }
+body.ml-site .ml-page-hero__content { width:min(calc(100% - 2 * var(--ml-gutter)),var(--ml-container)); padding:0; margin-inline:auto }
+body.ml-site .ml-page-hero h1 {
+    max-width:17ch; font:400 clamp(44px,5.6vw,96px)/.99 var(--ml-serif);
+    letter-spacing:-.042em; margin:16px 0 0; text-wrap:balance; overflow-wrap:anywhere;
+}
+body.single-post .ml-page-hero h1 { max-width:24ch; font-size:clamp(36px,4.1vw,70px) }
+body.ml-site .ml-page-hero p { color:#f2e6ea; max-width:52ch; line-height:1.62; font-size:clamp(16px,1.19vw,20px) }
+.ml-page-hero .ml-kicker,.ml-footer .ml-kicker { color:var(--ml-gold) }
+.ml-page-hero .ml-kicker::before {
+    content:""; width:32px; display:inline-block; margin-right:12px; height:1px; vertical-align:middle; background:currentColor;
+}
+body.ml-site .ml-content-shell { padding-block:clamp(44px,6vw,96px); line-height:1.78 }
+.ml-content-shell :is(h2,h3),.ml-commerce-shell h2,.ml-section-heading h2,.ml-footer h2 { letter-spacing:-.032em; text-wrap:balance }
+.ml-content-shell :is(h2,h3), .ml-chapter, .ml-commerce-shell, .ml-content-shell details { scroll-margin-top:110px }
+.ml-content-shell>.wp-block-image img,.ml-article-content img { max-width:100%; height:auto }
+body.ml-site .ml-article-content { max-width:780px; font-size:clamp(17px,1.3vw,21px) }
+.ml-article-content blockquote { border-left:2px solid #a37847; margin:2em 0; padding-left:1.4em; font:italic 1.4em/1.35 var(--ml-serif) }
+.ml-story-cta,.ml-auth-layout__media,.ml-journal-card__image,.ml-ingredients__media,.ml-pillar__media { overflow:hidden }
+.ml-editorial-columns>div,.ml-impact-grid article,.ml-search-results article { border-top:1px solid #b48d63; padding-block:26px }
+body.ml-site .ml-faq-list details { background:#fffdf9; padding-inline:clamp(16px,2vw,32px); border-bottom:1px solid var(--ml-line) }
+.ml-faq-list details[open] { box-shadow:inset 3px 0 #ac8050 }
+.ml-faq-list summary { cursor:pointer; gap:20px }
+.ml-faq-list summary svg { flex:none; transition:transform .28s }
+.ml-faq-list details[open] summary svg { transform:rotate(45deg) }
+.mx-index,.mx-policy-links { margin-inline:auto; width:min(calc(100% - 2 * var(--ml-gutter)),var(--ml-container)); padding-block:22px }
+.mx-index summary,.mx-policy-links summary { cursor:pointer; font-weight:600; letter-spacing:.025em }
+.mx-policy-links { width:100%; border-block:1px solid var(--ml-line); margin-bottom:32px }
+.mx-policy-links nav,.mx-chapters { padding-top:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px }
+.mx-policy-links a,.mx-chapters a { text-decoration:none; font-size:15px; color:#513859 }
+.mx-chapters span { color:#986d41; margin-right:10px }
+.mx-chapters a:hover,.mx-policy-links a:hover { text-decoration:underline }
+.ml-home .mx-promise {
+    padding:clamp(36px,5vw,96px) var(--ml-gutter); color:var(--ml-cream); background:var(--studio-glow);
+    text-align:center;
+}
+.ml-home .mx-promise :is(p,h2) { color:inherit; margin:14px auto; max-width:52ch }
+.mx-promise .ml-kicker,.ml-home .mx-promise .ml-text-link { color:#efcf9d }
+.ml-home .mx-promise h2 { font:400 clamp(50px,6vw,90px)/1 var(--ml-serif) }
+.ml-home .mx-promise .ml-atelier-hero__promise { font:italic 28px/1.15 var(--ml-serif) }
+.ml-home .mx-promise .ml-atelier-hero__description { font:400 16px/1.65 var(--ml-sans) }
+body .ml-atelier .ml-section { padding-block:clamp(52px,6vw,102px) }
+body .ml-atelier .ml-spotlight { height:225svh }
+.ml-atelier .ml-chapter-label { letter-spacing:.12em }
+body.ml-site .ml-commerce-shell { padding-block:clamp(38px,5vw,78px) }
+.mx-categories { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px }
+.mx-categories a {
+    border-radius:99px; padding:10px 20px; font:500 14px/1.4 var(--ml-sans);
+    text-decoration:none; border:1px solid #43294744; color:#30193b; transition:background .22s,color .22s;
+}
+.mx-categories a:is(:hover,[aria-current]) { background:#321b38; color:#fff8ef }
+body.ml-site .ml-commerce-shell ul.products {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(16px,2.2vw,38px);
+    width:100%; padding:0; clear:both;
+}
+body.ml-site .ml-commerce-shell ul.products::before,body.ml-site .ml-commerce-shell ul.products::after { display:none }
+body.ml-site .ml-commerce-shell ul.products li.product {
+    margin:0; width:100%; float:none; padding:0; display:flex; flex-direction:column;
+    background:transparent; border:0; border-radius:0; box-shadow:none; min-width:0;
+}
+body.ml-site .ml-commerce-shell li.product a.woocommerce-loop-product__link { display:block; overflow:hidden; flex:1 }
+body.ml-site .ml-commerce-shell ul.products li.product a img {
+    aspect-ratio:4/5; width:100%; height:auto; object-fit:cover; background:#ebe2df;
+    border-radius:4px; transition:filter .4s;
+}
+body.ml-site .ml-commerce-shell ul.products li.product:hover img { filter:brightness(1.06) }
+body.ml-site .ml-commerce-shell ul.products li.product h2.woocommerce-loop-product__title {
+    font:400 clamp(24px,2vw,36px)/1.06 var(--ml-serif); color:var(--ml-aubergine);
+    letter-spacing:-.03em; padding:8px 0; text-transform:none; overflow-wrap:anywhere;
+}
+body.ml-site .ml-commerce-shell ul.products li.product .price { color:#593b57; font-size:16px; font-weight:500 }
+body.ml-site .ml-commerce-shell ul.products li.product .button,
+body.ml-site .ml-commerce-shell .single_add_to_cart_button,
+body.ml-site .wc-block-components-button:not(.is-link),body.ml-site .woocommerce button.button {
+    background:#301b39; color:#fffaf2; border:1px solid #301b39; padding:14px 20px;
+    font:600 14px/1.4 var(--ml-sans); text-align:center; border-radius:4px; transition:background .25s;
+}
+body.ml-site .ml-commerce-shell ul.products li.product .button:hover,body.ml-site .woocommerce button.button:hover { background:#56365d; color:white }
+.ml-single-product-shell .woocommerce-breadcrumb { margin:0 0 32px; font-size:14px }
+body.ml-site .ml-single-product-shell h1.product_title { font:400 clamp(42px,4.6vw,74px)/1.02 var(--ml-serif); letter-spacing:-.04em; color:#321b39 }
+.ml-single-product-shell .woocommerce-product-gallery img { border-radius:5px }
+body.ml-site .ml-auth-layout__form,.woocommerce-account .woocommerce form.login,.woocommerce-account .woocommerce form.register {
+    border:1px solid var(--ml-line); background:#fffefa; padding:clamp(24px,4vw,64px); border-radius:5px;
+}
+body.ml-site .ml-auth-layout { background:linear-gradient(130deg,#ede1eb,#fbf5eb) }
+body.ml-site .ml-auth-layout__form { margin-inline:auto }
+body.ml-site .ml-content-shell .um .um-button { background:#321b38; border-radius:4px; color:white }
+body.ml-site :is(.ml-content-shell,.ml-commerce-shell,.ml-auth-layout__form) :is(input,select,textarea):focus { outline:2px solid #966d9c; outline-offset:2px }
+body.ml-site .ml-footer { background:linear-gradient(145deg,#301a3b,#170e23 57%); color:#fff8ed }
+.ml-footer a:hover { color:#efd09e }
+@media(max-width:1000px) {
+    body.ml-site .ml-commerce-shell ul.products { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    body.ml-site .ml-page-hero--image .ml-page-hero__content>* { max-width:60% }
+}
+@media(max-width:767px) {
+    body.ml-site .ml-page-hero--image { padding:0; display:flex; flex-direction:column; align-items:stretch; background:#23132f }
+    body.ml-site .ml-page-hero--image>img { position:relative; width:100%; height:clamp(190px,55vw,310px); object-position:50% 56% }
+    body.ml-site .ml-page-hero--image::after { height:clamp(190px,55vw,310px); background:linear-gradient(transparent 60%,#23132f) }
+    body.ml-site .ml-page-hero--image .ml-page-hero__content { padding:24px 0 40px }
+    body.ml-site .ml-page-hero--image .ml-page-hero__content>* { max-width:100% }
+    body.ml-site .ml-page-hero:not(.ml-page-hero--image)::before { opacity:.18; width:48% }
+    body.ml-site .ml-page-hero h1 { font-size:clamp(36px,9.5vw,52px) }
+    body.ml-site .ml-commerce-shell ul.products li.product .button { padding:12px 8px; font-size:13px }
+    .mx-categories { gap:7px; margin-bottom:24px }
+    .mx-categories a { padding:9px 14px; font-size:13px }
+    body .ml-atelier .ml-spotlight { height:auto }
+    .ml-auth-layout .ml-auth-layout__media { max-height:310px }
+    body.ml-site .ml-announcement { font-size:10px; text-wrap:balance }
+}
+@media(prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto!important }
+    body .ml-atelier .ml-spotlight { height:auto }
+    body.ml-site *,body.ml-site *::after,body.ml-site *::before { transition-duration:0s!important; animation-duration:0s!important }
+}
+
+/* Keep non-photographic banners legible over the studio background. */
+body.ml-site .ml-page-hero:not(.ml-page-hero--image) { color:#fff9f0 }
+body.ml-site .ml-page-hero:not(.ml-page-hero--image) .ml-kicker { color:#efd09b }
+body.ml-site .ml-page-hero:not(.ml-page-hero--image) p { color:#f1e6ed }
+body.ml-site .ml-page-hero .ml-page-hero__content h1 { margin-block:18px }
+body.ml-site .ml-page-hero .ml-page-hero__content p { margin-top:16px; text-wrap:pretty }
+body.ml-site .ml-faq-list > p, .ml-commerce-shell > p:not(.woocommerce-result-count) { margin-bottom:26px }
+body.ml-site .ml-journey .mx-promise .ml-button-row { justify-content:center; margin-top:24px }
+.ml-auth-layout__form .um { margin-bottom:0!important }
+.ml-auth-layout__form .um .um-button.um-alt { color:#301b39 }
+.ml-auth-layout__form .um .um-button:not(.um-alt) { background:#301b39 }
+body.ml-site .ml-single-product-shell form.cart:not(.variations_form,.grouped_form) { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+body.ml-site .ml-single-product-shell .quantity .qty { min-height:50px; border-radius:4px; border:1px solid #472d4f50 }
+body.ml-site .ml-single-product-shell form.cart .button { margin:0 }
+@media(min-width:768px) {
+    body.ml-site .ml-commerce-shell .woocommerce-result-count { float:left; padding-top:12px }
+    body.ml-site .ml-commerce-shell .woocommerce-ordering { float:right }
+}

@@ -1,0 +1,26 @@
+# Editing the Mell Luxe storefront
+
+The repository contains a WordPress theme. Products, posts, orders, uploads, page content, payment configuration and WordPress settings live in the site database or media library.
+
+## Where to edit
+
+| Area | WordPress location |
+| --- | --- |
+| Homepage headline, introduction and announcement | Appearance → Customize → Mell Luxe storefront |
+| Landing page headline and introduction | Pages → Edit → Mell Luxe page banner on About, Blog, Botanics, Gift Sets, FAQ, Shipping and Returns, and Terms and Privacy |
+| Editorial banner photography | Set a featured image on About, Blog, Botanics or Gift Sets. Clear it to restore the theme photograph. |
+| Page copy | Edit the page body. Theme sections and the twelve homepage chapters are additional template content. |
+| Journal | Posts, excerpts and featured images |
+| Products, prices, images, stock and filters | Products and Products → Categories. The shop shows categories that contain products. Gift Sets and Botanics use the gift-card and botanics category slugs. |
+| Cart, checkout and customer dashboard | WooCommerce → Settings → Advanced, with the existing cart and checkout blocks and the My Account shortcode |
+| Member login, registration and password reset | Ultimate Member forms and their existing page shortcodes |
+
+The chapter templates are in home-chapters.php. The 3D scene uses js/serum.js and falls back to product photography for reduced motion or unavailable WebGL. The site-wide styles and scroll effects are in assets/css/studio.css and js/studio.js.
+
+## Release checks
+
+The local database contains test products, placeholder images and duplicate journal entries. Keep the production catalogue, media and orders intact when deploying the theme. Verify a staging copy against the production content and installed plugins before release.
+
+The local Packlink PRO 4.3.1 block checkout handler needed a guard when a shipping method lacked a colon. The local plugin edit is outside this theme and can be replaced by an update. Confirm that the installed release handles a missing method suffix before enabling checkout on production.
+
+Local tests exercised anonymous basket changes, checkout rendering, sign-in form display, password recovery navigation and invalid contact submission. Complete a sandbox purchase, authenticated account check and test delivery of contact and order emails on staging.

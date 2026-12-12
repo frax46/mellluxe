@@ -28,7 +28,8 @@ $collections = array(
 );
 $arrow = '<svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 9h22m-7-7 7 7-7 7"/></svg>';
 ?>
-<main id="primary" class="me-home">
+<main id="primary">
+<div class="me-home">
     <div class="me-stage">
     <section class="me-hero" aria-labelledby="me-title">
         <img fetchpriority="high" src="<?php echo esc_url($photos . 'mellluxe-hero-campaign.webp'); ?>" alt="Mell Luxe cream and botanical oil with fresh violets and raspberries">
@@ -36,9 +37,9 @@ $arrow = '<svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="cu
             <canvas data-logo="<?php echo esc_url($edit_uri . '/images/System Images/new-logo.png'); ?>"></canvas>
         </div>
         <div class="me-copy">
-            <span class="me-label">Handcrafted in Norfolk</span>
-            <h1 id="me-title">Botanical care.<br><em>Everyday luxury.</em></h1>
-            <p>Discover small-batch vegan creams, botanical oils and gifts for a little time to yourself.</p>
+            <span class="me-label"><?php echo esc_html(get_theme_mod('ml_eyebrow', 'Handcrafted in Norfolk')); ?></span>
+            <h1 id="me-title"><?php echo esc_html(get_theme_mod('ml_title', 'Botanical care.')); ?><br><em><?php echo esc_html(get_theme_mod('ml_italic', 'Everyday luxury.')); ?></em></h1>
+            <p><?php echo esc_html(get_theme_mod('ml_intro', 'Discover small-batch vegan creams, botanical oils and gifts for a little time to yourself.')); ?></p>
             <div class="me-actions">
                 <a class="me-button" href="<?php echo esc_url($shop); ?>">Shop skincare <?php echo $arrow; ?></a>
                 <a class="me-link" href="<?php echo esc_url($gifts); ?>">Explore gifts</a>
@@ -85,5 +86,10 @@ $arrow = '<svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="cu
             <a class="me-link" href="<?php echo esc_url(home_url('/about/')); ?>">Meet Mell Luxe <?php echo $arrow; ?></a>
         </div>
     </section>
+</div>
+    <?php while (have_posts()) : the_post(); ?>
+        <?php if (trim(get_the_content())) : ?><div class="ml-content-shell"><?php the_content(); ?></div><?php endif; ?>
+    <?php endwhile; ?>
+    <?php get_template_part('home-chapters'); ?>
 </main>
 <?php get_footer(); ?>

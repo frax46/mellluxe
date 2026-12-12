@@ -8,14 +8,17 @@
 
 get_header(); ?>
 
-<div class="cookie-policy-page">
-    <div class="container">
-        <header class="page-header">
-            <h1 class="page-title"><?php the_title(); ?></h1>
-            <p class="page-subtitle">Last updated: <?php echo date('F j, Y'); ?></p>
+<main id="primary" class="site-main ml-cookie-policy">
+        <header class="ml-page-hero">
+            <div class="ml-container ml-page-hero__content">
+                <span class="ml-kicker">Customer care</span>
+                <h1><?php the_title(); ?></h1>
+                <p>Last updated: <?php echo esc_html(get_the_modified_date('F j, Y')); ?></p>
+            </div>
         </header>
 
-        <div class="page-content">
+        <div class="ml-content-shell">
+        <?php while (have_posts()) : the_post(); the_content(); endwhile; ?>
             <section class="policy-section">
                 <h2>What Are Cookies?</h2>
                 <p>Cookies are small text files that are stored on your device when you visit our website. They help us provide you with a better experience by remembering your preferences and analyzing how you use our site.</p>
@@ -136,152 +139,11 @@ get_header(); ?>
                 <h2>Contact Us</h2>
                 <p>If you have any questions about our use of cookies or this Cookie Policy, please contact us:</p>
                 <div class="contact-info">
-                    <p><strong>Email:</strong> privacy@mellluxe.com</p>
-                    <p><strong>Phone:</strong> +44 (0) 123 456 7890</p>
-                    <p><strong>Address:</strong> [Your Business Address]</p>
+                    <p><strong>Email:</strong> <a href="mailto:hello@mellluxe.com">hello@mellluxe.com</a></p>
                 </div>
             </section>
         </div>
-    </div>
-</div>
+</main>
 
-<style>
-.cookie-policy-page {
-    padding: 120px 0 80px;
-    background: var(--primary-color);
-    min-height: 100vh;
-}
-
-.container {
-    max-width: var(--max-width);
-    margin: 0 auto;
-    padding: 0 2rem;
-}
-
-.page-header {
-    text-align: center;
-    margin-bottom: 4rem;
-}
-
-.page-title {
-    color: var(--secondary-color);
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    font-family: var(--font-serif);
-}
-
-.page-subtitle {
-    color: var(--text-muted);
-    font-size: 1.1rem;
-}
-
-.policy-section {
-    margin-bottom: 3rem;
-    padding: 2rem;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: var(--border-radius);
-    border: 1px solid var(--border-light);
-}
-
-.policy-section h2 {
-    color: var(--secondary-color);
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-    font-family: var(--font-serif);
-}
-
-.policy-section h3 {
-    color: var(--secondary-color);
-    font-size: 1.2rem;
-    font-weight: 600;
-    margin-bottom: 0.75rem;
-    margin-top: 1.5rem;
-}
-
-.policy-section p {
-    color: var(--text-light);
-    line-height: 1.7;
-    margin-bottom: 1rem;
-}
-
-.policy-section ul {
-    color: var(--text-light);
-    margin-left: 2rem;
-    margin-bottom: 1rem;
-}
-
-.policy-section li {
-    margin-bottom: 0.5rem;
-    line-height: 1.6;
-}
-
-.cookie-type, .duration-type, .option {
-    background: rgba(253, 226, 141, 0.05);
-    padding: 1.5rem;
-    border-radius: var(--border-radius);
-    border: 1px solid rgba(253, 226, 141, 0.2);
-    margin-bottom: 1.5rem;
-}
-
-.cookie-type h3, .duration-type h3, .option h3 {
-    margin-top: 0;
-    color: var(--secondary-color);
-}
-
-.cookie-duration, .management-options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
-    margin-top: 1.5rem;
-}
-
-.contact-info {
-    background: rgba(253, 226, 141, 0.1);
-    padding: 1.5rem;
-    border-radius: var(--border-radius);
-    border: 1px solid var(--secondary-color);
-}
-
-.contact-info p {
-    margin-bottom: 0.5rem;
-}
-
-.policy-section a {
-    color: var(--secondary-color);
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    transition: var(--transition);
-}
-
-.policy-section a:hover {
-    border-bottom-color: var(--secondary-color);
-}
-
-@media (max-width: 768px) {
-    .cookie-policy-page {
-        padding: 100px 0 60px;
-    }
-    
-    .page-title {
-        font-size: 2.5rem;
-    }
-    
-    .policy-section {
-        padding: 1.5rem;
-        margin-bottom: 2rem;
-    }
-    
-    .container {
-        padding: 0 1rem;
-    }
-    
-    .cookie-duration, .management-options {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-}
-</style>
 
 <?php get_footer(); ?>
