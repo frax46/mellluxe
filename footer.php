@@ -34,7 +34,7 @@
         <div class="ml-footer__main">
             <div class="ml-footer__brand">
                 <a href="<?php echo esc_url(home_url('/')); ?>" aria-label="Mell Luxe home">
-                    <img src="<?php echo esc_url(get_template_directory_uri() . '/images/System Images/new-logo.png'); ?>" alt="Mell Luxe" width="800" height="800">
+                    <span class="garden-mark">Mell Luxe</span>
                 </a>
                 <p>Small-batch skincare made for slower, richer everyday rituals.</p>
                 <p>Luxury vegan beauty products, handcrafted with love and sustainable practices.</p>

@@ -20,18 +20,18 @@
     </div>
 
     <header class="ml-header" id="masthead">
-        <span class="mx-progress" aria-hidden="true"></span>
+
         <div class="ml-header__inner">
             <button class="ml-icon-button ml-menu-toggle" type="button" aria-controls="ml-mobile-nav" aria-expanded="false" aria-label="<?php esc_attr_e('Open menu', 'mellluxe'); ?>">
                 <i data-lucide="menu" aria-hidden="true"></i> Menu
             </button>
 
             <a class="ml-brand" href="<?php echo esc_url(home_url('/')); ?>" rel="home" aria-label="<?php esc_attr_e('Mell Luxe home', 'mellluxe'); ?>">
-                <img src="<?php echo esc_url(get_template_directory_uri() . '/images/System Images/new-logo.png'); ?>" alt="Mell Luxe" width="800" height="800">
+                <span>Mell Luxe</span>
             </a>
 
             <nav class="ml-nav" id="site-navigation" aria-label="<?php esc_attr_e('Primary navigation', 'mellluxe'); ?>">
-                <a href="<?php echo esc_url(home_url('/')); ?>">Home</a>
+
                 <div class="ml-nav-shop">
                     <button class="ml-nav-shop__toggle" type="button" aria-expanded="false" aria-controls="ml-shop-menu">
                         <span>Shop</span>
@@ -50,6 +50,8 @@
                 </div>
                 <a href="<?php echo esc_url(home_url('/gift-card/')); ?>">Gift sets</a>
                 <a href="<?php echo esc_url(home_url('/botanics/')); ?>">Botanics</a>
+            </nav>
+            <nav class="garden-pages" aria-label="Discover">
                 <a href="<?php echo esc_url(home_url('/about/')); ?>">Our story</a>
                 <a href="<?php echo esc_url(home_url('/blog/')); ?>">Journal</a>
             </nav>

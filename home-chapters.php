@@ -126,7 +126,7 @@ $ml_spotlight_titles = array(
                 <?php if ($ml_featured_products) : ?>
                     <?php foreach ($ml_featured_products as $ml_product) :
                         $ml_product_id = $ml_product->get_id();
-                        $ml_product_image = wp_get_attachment_image_url($ml_product->get_image_id(), 'large');
+                        $ml_product_image = wp_get_attachment_image_url($ml_product->get_image_id(), 'large') ?: mellluxe_range_fallback($ml_product);
                         ?>
                         <article class="ml-product-card" data-ml-reveal>
                             <a class="ml-product-card__image" href="<?php echo esc_url($ml_product->get_permalink()); ?>">
@@ -345,17 +345,17 @@ $ml_spotlight_titles = array(
             <h2 id="ml-testimonials-title" data-ml-reveal><?php echo esc_html__('Rituals people return to.', 'mellluxe'); ?></h2>
             <div class="ml-testimonials__grid">
                 <figure data-ml-reveal>
-                    <div aria-label="<?php echo esc_attr__('Five out of five stars', 'mellluxe'); ?>">â˜…â˜…â˜…â˜…â˜…</div>
+                    <div aria-label="<?php echo esc_attr__('Five out of five stars', 'mellluxe'); ?>">★★★★★</div>
                     <blockquote><?php echo esc_html__("I've tried countless vegan creams over the years, but nothing comes close to this one! It's incredibly smooth, absorbs quickly, and leaves my skin feeling hydrated all day. Plus, knowing it's cruelty-free and made with natural ingredients makes it even better.", 'mellluxe'); ?></blockquote>
                     <figcaption><strong>Bethany Gilford</strong><span><?php echo esc_html__('Customer review', 'mellluxe'); ?></span></figcaption>
                 </figure>
                 <figure data-ml-reveal>
-                    <div aria-label="<?php echo esc_attr__('Five out of five stars', 'mellluxe'); ?>">â˜…â˜…â˜…â˜…â˜…</div>
+                    <div aria-label="<?php echo esc_attr__('Five out of five stars', 'mellluxe'); ?>">★★★★★</div>
                     <blockquote><?php echo esc_html__('The 24k Gold Facial Elixir is pure luxury! My skin has never looked better. The packaging is beautiful and the results are immediate. Worth every penny for this premium skincare experience.', 'mellluxe'); ?></blockquote>
                     <figcaption><strong>Sarah Mitchell</strong><span><?php echo esc_html__('Customer review', 'mellluxe'); ?></span></figcaption>
                 </figure>
                 <figure data-ml-reveal>
-                    <div aria-label="<?php echo esc_attr__('Five out of five stars', 'mellluxe'); ?>">â˜…â˜…â˜…â˜…â˜…</div>
+                    <div aria-label="<?php echo esc_attr__('Five out of five stars', 'mellluxe'); ?>">★★★★★</div>
                     <blockquote><?php echo esc_html__('Absolutely love the bath salts! They transform my evening routine into a spa-like experience. The scent is divine and my skin feels so soft afterwards. Highly recommend for anyone looking to treat themselves.', 'mellluxe'); ?></blockquote>
                     <figcaption><strong>Emma Robinson</strong><span><?php echo esc_html__('Customer review', 'mellluxe'); ?></span></figcaption>
                 </figure>

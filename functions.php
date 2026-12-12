@@ -97,57 +97,9 @@ function mellluxe_scripts() {
     $theme_dir = get_template_directory();
     $theme_uri = get_template_directory_uri();
 
-    wp_enqueue_style('mellluxe-style', get_stylesheet_uri(), array(), filemtime($theme_dir . '/style.css'));
-    wp_enqueue_style(
-        'mellluxe-fonts',
-        'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
-        array(),
-        null
-    );
-    wp_enqueue_style(
-        'mellluxe-2026',
-        $theme_uri . '/assets/css/mellluxe-2026.css',
-        array('mellluxe-style', 'mellluxe-fonts'),
-        filemtime($theme_dir . '/assets/css/mellluxe-2026.css')
-    );
-    wp_enqueue_style(
-        'mellluxe-atelier',
-        $theme_uri . '/assets/css/mellluxe-atelier.css',
-        array('mellluxe-2026'),
-        filemtime($theme_dir . '/assets/css/mellluxe-atelier.css')
-    );
-
-    wp_enqueue_script('gsap', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js', array(), '3.12.5', true);
-    wp_enqueue_script('gsap-scrolltrigger', 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js', array('gsap'), '3.12.5', true);
+    wp_enqueue_style('ml-garden', $theme_uri . '/assets/css/garden.css', array(), filemtime($theme_dir . '/assets/css/garden.css'));
     wp_enqueue_script('lucide', 'https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js', array(), '0.468.0', true);
-    wp_enqueue_script(
-        'mellluxe-2026',
-        $theme_uri . '/js/mellluxe-2026.js',
-        array('gsap', 'gsap-scrolltrigger', 'lucide'),
-        filemtime($theme_dir . '/js/mellluxe-2026.js'),
-        true
-    );
-
-    wp_localize_script('mellluxe-2026', 'mellluxeTheme', array(
-        'ajax_url' => admin_url('admin-ajax.php'),
-        'nonce' => wp_create_nonce('mellluxe_nonce'),
-        'reduced_motion' => false,
-        'shop_url' => class_exists('WooCommerce') ? wc_get_page_permalink('shop') : home_url('/shop/'),
-    ));
-
-    if (is_front_page() || is_page_template('page-home.php')) {
-        wp_enqueue_script('three', 'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js', array(), '0.149.0', true);
-        wp_enqueue_script(
-            'mellluxe-three',
-            $theme_uri . '/js/mellluxe-three.js',
-            array('three', 'gsap', 'gsap-scrolltrigger'),
-            filemtime($theme_dir . '/js/mellluxe-three.js'),
-            true
-        );
-    }
-    
-    wp_enqueue_style('ml-studio', $theme_uri . '/assets/css/studio.css', array('mellluxe-atelier'), filemtime($theme_dir . '/assets/css/studio.css'));
-    wp_enqueue_script('ml-studio', $theme_uri . '/js/studio.js', array(), filemtime($theme_dir . '/js/studio.js'), true);
+    wp_enqueue_script('ml-garden', $theme_uri . '/js/garden.js', array('lucide'), filemtime($theme_dir . '/js/garden.js'), true);
 
     // Comment reply script
     if (is_singular() && comments_open() && get_option('thread_comments')) {
@@ -1305,10 +1257,6 @@ add_action('save_post_page', static function ($post_id) {
     }
 });
 
-add_action('wp_enqueue_scripts', static function () {
-    wp_enqueue_style('ml-lineup', get_template_directory_uri() . '/assets/css/lineup.css', array(), filemtime(get_template_directory() . '/assets/css/lineup.css'));
-}, 120);
-
 /** Name, display photograph, detail photograph and default WooCommerce slug. */
 function mellluxe_lineup() {
     return array(
@@ -1320,3 +1268,28 @@ function mellluxe_lineup() {
         array('Superfood Facial Cleansing Dough', 'dough', 'green', 'superfood-facial-cleansing-dough'),
     );
 }
+
+/** Show a matching studio photograph only when a simple product has no media. */
+function mellluxe_range_fallback($item) {
+    if (!$item instanceof WC_Product || !$item->is_type('simple') || $item->get_image_id()) {
+        return '';
+    }
+    foreach (mellluxe_lineup() as list($name, $photo, $detail, $slug)) {
+        $match = get_theme_mod('ml_range_' . $photo, $slug);
+        if ($match && $match === $item->get_slug()) {
+            return get_template_directory_uri() . '/images/range/' . $photo . '.webp';
+        }
+    }
+    return '';
+}
+
+add_filter('woocommerce_product_get_image', static function ($html, $item, $size, $attr, $placeholder) {
+    $source = $placeholder && !is_admin() ? mellluxe_range_fallback($item) : '';
+    return $source ? sprintf('<img loading="lazy" width="920" height="920" src="%s" alt="%s">', esc_url($source), esc_attr($item->get_name())) : $html;
+}, 10, 5);
+
+add_filter('woocommerce_single_product_image_thumbnail_html', static function ($html, $image_id) {
+    global $product;
+    $source = !$image_id ? mellluxe_range_fallback($product) : '';
+    return $source ? sprintf('<div class="woocommerce-product-gallery__image--placeholder"><img class="wp-post-image" src="%s" alt="%s"></div>', esc_url($source), esc_attr($product->get_name())) : $html;
+}, 10, 2);

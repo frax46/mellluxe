@@ -4,18 +4,6 @@
  */
 
 $edit_uri = get_template_directory_uri();
-add_action('wp_enqueue_scripts', static function () use ($edit_uri) {
-    wp_enqueue_style('mell-home-edit', $edit_uri . '/home-edit.css', array('mellluxe-style'), filemtime(get_template_directory() . '/home-edit.css'));
-    wp_dequeue_script('mellluxe-three');
-    if (!wp_script_is('three', 'registered')) {
-        wp_register_script('three', 'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js', array(), '0.149.0', true);
-    }
-    wp_enqueue_script('me-serum', $edit_uri . '/js/serum.js', array('three', 'gsap-scrolltrigger'), filemtime(get_template_directory() . '/js/serum.js'), true);
-    if (!wp_style_is('mellluxe-2026', 'enqueued')) {
-        wp_enqueue_style('me-fonts', 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=EB+Garamond:ital@0;1&display=swap', array(), null);
-    }
-}, 100);
-
 get_header();
 
 $photos = $edit_uri . '/images/home-edit/';
@@ -30,8 +18,13 @@ $arrow = '<svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="cu
 ?>
 <main id="primary">
 <div class="me-home">
-    <div class="me-stage">
+
     <section class="me-hero" aria-labelledby="me-title">
+        <div class="garden-gallery">
+            <img fetchpriority="high" class="current" src="<?php echo esc_url($edit_uri . '/images/garden.webp'); ?>" alt="Mell Luxe Beard Oil among wildflowers in the morning sun">
+            <img aria-hidden="true" loading="lazy" src="<?php echo esc_url($photos . 'mellluxe-dark-collection.webp'); ?>" alt="Mell Luxe botanical skincare collection">
+            <img aria-hidden="true" loading="lazy" src="<?php echo esc_url($photos . 'ml-chapter-botanical.webp'); ?>" alt="Violets, raspberries and sage">
+        </div>
         <div class="me-copy">
             <span class="me-label"><?php echo esc_html(get_theme_mod('ml_eyebrow', 'Handcrafted in Norfolk')); ?></span>
             <h1 id="me-title"><?php echo esc_html(get_theme_mod('ml_title', 'Botanical care.')); ?><br><em><?php echo esc_html(get_theme_mod('ml_italic', 'Everyday luxury.')); ?></em></h1>
@@ -41,13 +34,16 @@ $arrow = '<svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="cu
                 <a class="me-link" href="<?php echo esc_url($gifts); ?>">Explore gifts</a>
             </div>
         </div>
-        <?php get_template_part('home-lineup'); ?>
+        <div class="garden-controls" role="group" aria-label="Campaign photographs">
+            <span aria-live="polite">01</span><progress max="3" value="1" aria-label="Current image"></progress><span>03</span>
+            <button type="button" aria-label="Previous photo"><i data-lucide="arrow-left"></i></button>
+            <button type="button" aria-label="Next photo"><i data-lucide="arrow-right"></i></button>
+        </div>
         <a class="me-scroll" href="#me-collections">
             <svg width="18" height="27" viewBox="0 0 18 27" fill="none" stroke="currentColor" aria-hidden="true"><path d="M9 1v24m-7-8 7 8 7-8"/></svg>
             Explore collections
         </a>
     </section>
-    </div>
     <ul class="me-values" aria-label="Our commitments">
         <li><svg viewBox="0 0 32 32"><path d="M7 24C-2 6 19 10 27 3c2 18-7 25-18 21M4 29l16-16m-8 8v-6m3 3h6"/></svg>Vegan</li>
         <li><svg viewBox="0 0 32 32"><path d="M12 14C1 2 12-4 16 12 22-6 30 3 20 14c13 12-4 14-4 14S-1 26 12 14Z M12 19v1m8-1v1m-5 3h2"/></svg>Cruelty-free</li>
@@ -67,6 +63,7 @@ $arrow = '<svg width="25" height="18" viewBox="0 0 25 18" fill="none" stroke="cu
                 </a>
             <?php endforeach; ?>
         </div>
+        <?php get_template_part('home-lineup'); ?>
     </section>
     <section class="me-story" aria-labelledby="me-story-title">
         <img loading="lazy" src="<?php echo esc_url($photos . 'ml-pillar-science.webp'); ?>" alt="Botanical oils in glass vessels in warm sunlight">

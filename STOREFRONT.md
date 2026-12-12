@@ -16,9 +16,9 @@ The repository contains a WordPress theme. Products, posts, orders, uploads, pag
 | Cart, checkout and customer dashboard | WooCommerce → Settings → Advanced, with the existing cart and checkout blocks and the My Account shortcode |
 | Member login, registration and password reset | Ultimate Member forms and their existing page shortcodes |
 
-The six product names and image pairs are in mellluxe_lineup() in functions.php. The images/range folder contains web copies from images/Whole Sale. The grid and photo viewer use home-lineup.php, assets/css/lineup.css and js/lineup.js.
+The six product names and image pairs are in mellluxe_lineup() in functions.php. The images/range folder contains web copies from images/Whole Sale. The product row and detail viewer use home-lineup.php. A matching simple product without a featured image can use its range photo. Setting a product image in WooCommerce takes priority.
 
-The chapter templates are in home-chapters.php. The 3D scene uses js/serum.js and falls back to product photography for reduced motion or unavailable WebGL. The site-wide styles and scroll effects are in assets/css/studio.css and js/studio.js.
+The homepage campaign is in page-home.php. The first slide uses images/garden.webp, an AI-generated campaign image based on the original Beard Oil packaging. The remaining chapters are in home-chapters.php. The storefront uses assets/css/garden.css and js/garden.js. Motion follows the device's reduced-motion preference. The previous Three.js scene and old stylesheets are inactive.
 
 ## Release checks
 
